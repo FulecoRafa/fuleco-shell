@@ -1,0 +1,24 @@
+# Dolphin configuration
+# Symlinked to ~/.config/dolphinrc
+
+[General]
+BrowseThroughArchives=false
+ConfirmClosingMultipleTabs=true
+EditableUrl=false
+GlobalViewProps=false
+HomeUrl=file:///home/%u
+RememberOpenedTabs=true
+ShowFullPath=false
+ShowFullPathInTitlebar=false
+ShowToolTips=true
+SortingChoice=SortByName
+UseTabForSwitchingSplitView=false
+Version=202
+ViewPropsTimestamp=2026,5,15,0,0,0
+
+[MainWindow]
+MenuBar=Disabled
+ToolBarsMovable=Disabled
+
+[PreviewSettings]
+Plugins=appimagethumbnail,audiothumbnail,blenderthumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,fontthumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail

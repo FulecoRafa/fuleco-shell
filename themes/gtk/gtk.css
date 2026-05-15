@@ -1,0 +1,28 @@
+/* fuleco-shell GTK3 theme overrides
+   Place this at ~/.config/gtk-3.0/gtk.css (symlinked by install.nu)
+   Targets GTK3 apps like Thunar, etc. */
+
+@define-color accent_color #cba6f7;
+@define-color window_bg_color #1e1e2e;
+@define-color window_fg_color #cdd6f4;
+@define-color view_bg_color #181825;
+@define-color view_fg_color #cdd6f4;
+@define-color headerbar_bg_color #181825;
+@define-color headerbar_fg_color #cdd6f4;
+@define-color sidebar_bg_color #181825;
+@define-color card_bg_color #313244;
+@define-color popover_bg_color #313244;
+
+/* Rounded windows */
+window, .window {
+    border-radius: 8px;
+}
+
+/* Scrollbars */
+scrollbar slider {
+    background-color: #45475a;
+    border-radius: 4px;
+    min-width: 6px;
+    min-height: 6px;
+}
+scrollbar slider:hover { background-color: #585b70; }

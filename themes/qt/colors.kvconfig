@@ -1,0 +1,39 @@
+# fuleco-shell Kvantum color config
+# Install Kvantum, point it to this directory.
+# Full Kvantum theme goes in themes/qt/<ThemeName>/<ThemeName>.kvconfig + .svg
+
+[%General]
+author=fuleco
+comment=fuleco-shell Catppuccin Mocha Qt theme
+x11drag=all
+alt_mnemonic=true
+left_tabs=true
+attach_inactive_tabs=true
+mirror_doc_tabs=true
+scroll_width=8
+tooltip_delay=-1
+vertical_spin_indicators=false
+spin_button_width=16
+
+[Colors]
+window.color=#1e1e2e
+base.color=#181825
+alt.base=#313244
+button.color=#313244
+light.color=#45475a
+mid.light.color=#45475a
+mid.color=#313244
+dark.color=#11111b
+shadow.color=#11111b
+highlight.color=#cba6f7
+highlighted.text.color=#1e1e2e
+active.text.color=#cdd6f4
+inactive.text.color=#a6adc8
+disabled.text.color=#6c7086
+text.color=#cdd6f4
+window.text.color=#cdd6f4
+button.text.color=#cdd6f4
+tooltip.base.color=#313244
+tooltip.text.color=#cdd6f4
+link.color=#89b4fa
+link.visited.color=#cba6f7

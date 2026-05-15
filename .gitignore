@@ -1,0 +1,21 @@
+# Build artifacts
+plugins/*/build/
+plugins/*/.cache/
+*.so
+*.o
+*.a
+compile_commands.json
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Nix
+result
+.direnv/
+
+# macOS (development host)
+.DS_Store

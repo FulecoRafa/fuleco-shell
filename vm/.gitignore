@@ -1,0 +1,5 @@
+# Don't commit the ISO or disk image
+*.iso
+*.qcow2
+*.img
+virtiofsd.sock

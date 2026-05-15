@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# fuleco-shell-setup — run once after installing the package
+# Links dotfiles and app configs, builds plugins, installs AUR extras.
+set -euo pipefail
+
+SHARE="/usr/share/fuleco-shell"
+GREEN='\033[0;32m'; LIME='\033[1;33m'; DIM='\033[2m'; NC='\033[0m'
+
+log()  { echo -e "${LIME}[fuleco]${NC} $*"; }
+ok()   { echo -e "${GREEN}  ✓${NC} $*"; }
+dim()  { echo -e "${DIM}  $*${NC}"; }
+
+echo ""
+echo -e "${LIME}FULECO-SHELL SETUP${NC} ${DIM}// BUILD $(cat $SHARE/VERSION)${NC}"
+echo ""
+
+# ── 1. Dotfiles + app configs ─────────────────────────────────────────────
+log "Linking dotfiles → ~/.config"
+cd "$SHARE"
+
+if command -v nu &>/dev/null; then
+    nu install.nu --force
+else
+    bash install.sh --force
+fi
+ok "Dotfiles linked"
+
+# ── 2. AUR packages (via paru) ────────────────────────────────────────────
+AUR_PKGS=(
+    ttf-oswald              # Oswald display font (Marathon Shell design)
+    quickshell-git          # Latest quickshell (if not on chaotic-aur)
+)
+
+if command -v paru &>/dev/null; then
+    log "Installing AUR packages via paru..."
+    paru -S --noconfirm --needed --skipreview "${AUR_PKGS[@]}" && ok "AUR packages installed"
+else
+    echo ""
+    log "paru not found — skipping AUR packages."
+    dim "Install paru first, then re-run this script:"
+    dim "  bash <(curl -s https://raw.githubusercontent.com/Morganamilo/paru/master/scripts/install.sh)"
+    dim "  OR: git clone https://aur.archlinux.org/paru-bin.git && cd paru-bin && makepkg -si"
+    echo ""
+    dim "Missing AUR packages:"
+    for p in "${AUR_PKGS[@]}"; do dim "  - $p"; done
+    echo ""
+fi
+
+# ── 3. Build Hyprland + Qt plugins ───────────────────────────────────────
+log "Building plugins..."
+
+# Hyprland plugin
+if [[ -d "$SHARE/plugins/hyprland" ]]; then
+    cmake -S "$SHARE/plugins/hyprland" -B "$HOME/.local/build/fuleco-hypr-plugin" -G Ninja -DCMAKE_BUILD_TYPE=Release 2>/dev/null \
+    && cmake --build "$HOME/.local/build/fuleco-hypr-plugin" \
+    && ok "Hyprland plugin built" \
+    || dim "Hyprland plugin build skipped (HYPRLAND_HEADERS not set — see plugins/hyprland/CMakeLists.txt)"
+fi
+
+# Qt plugin
+if [[ -d "$SHARE/plugins/qt" ]]; then
+    cmake -S "$SHARE/plugins/qt" -B "$HOME/.local/build/fuleco-qt-plugin" -G Ninja -DCMAKE_BUILD_TYPE=Release 2>/dev/null \
+    && cmake --build "$HOME/.local/build/fuleco-qt-plugin" \
+    && ok "Qt plugin built" \
+    || dim "Qt plugin build skipped"
+fi
+
+# ── 4. Hyprland autostart ─────────────────────────────────────────────────
+PROFILE="$HOME/.bash_profile"
+if ! grep -q "exec Hyprland" "$PROFILE" 2>/dev/null; then
+    log "Adding Hyprland autostart to $PROFILE"
+    cat >> "$PROFILE" <<'EOF'
+
+# Auto-start Hyprland on TTY1
+if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+    exec Hyprland
+fi
+EOF
+    ok "Hyprland autostart added"
+else
+    dim "Hyprland autostart already present"
+fi
+
+# ── Done ──────────────────────────────────────────────────────────────────
+echo ""
+echo -e "${LIME}Setup complete.${NC}"
+dim "Log out, switch to TTY1 and log back in to start Hyprland."
+dim "  Or run: exec Hyprland"
+echo ""

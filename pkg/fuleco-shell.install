@@ -1,0 +1,17 @@
+post_install() {
+    echo ""
+    echo "  fuleco-shell installed."
+    echo ""
+    echo "  Run the setup script once as your normal user to link configs,"
+    echo "  install AUR extras and build plugins:"
+    echo ""
+    echo "    fuleco-shell-setup"
+    echo ""
+}
+
+post_upgrade() {
+    echo ""
+    echo "  fuleco-shell upgraded. Re-run setup to apply changes:"
+    echo "    fuleco-shell-setup"
+    echo ""
+}

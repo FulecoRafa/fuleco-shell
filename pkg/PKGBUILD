@@ -1,0 +1,130 @@
+# Maintainer: fulecorafa
+pkgname=fuleco-shell
+pkgver=0.2.0
+pkgrel=1
+pkgdesc="Personal Hyprland + Quickshell desktop environment (Marathon Shell design)"
+arch=('x86_64')
+license=('GPL-3.0-only')
+url="https://github.com/fulecorafa/fuleco-shell"
+install="$pkgname.install"
+
+# ── Runtime dependencies ──────────────────────────────────────────────────
+depends=(
+    # Hyprland ecosystem
+    'hyprland'
+    'hypridle'
+    'hyprpaper'
+    'hyprlock'
+    'xdg-desktop-portal-hyprland'
+
+    # Quickshell + Qt6 runtime
+    'quickshell'
+    'qt6-base'
+    'qt6-declarative'
+    'qt6-wayland'
+    'qt6-svg'
+    'qt6-5compat'
+
+    # Terminal
+    'ghostty'
+
+    # File manager
+    'dolphin'
+    'xdg-utils'
+
+    # Audio (PipeWire stack)
+    'pipewire'
+    'pipewire-pulse'
+    'pipewire-alsa'
+    'wireplumber'
+    'playerctl'
+
+    # Screenshot + clipboard
+    'grim'
+    'slurp'
+    'wl-clipboard'
+
+    # Brightness / input
+    'brightnessctl'
+    'libinput'
+
+    # Notifications
+    'libnotify'
+
+    # Shell scripting
+    'nushell'
+    'bash'
+
+    # Fonts
+    'ttf-jetbrains-mono-nerd'
+    'noto-fonts'
+    'noto-fonts-emoji'
+
+    # Plugin build tools
+    'cmake'
+    'ninja'
+    'clang'
+
+    # Dev tools
+    'git'
+    'helix'
+    'jujutsu'
+    'code'
+)
+
+# ── Optional extras ───────────────────────────────────────────────────────
+optdepends=(
+    'paru: AUR helper — needed for AUR-only packages below'
+    'quickshell-git: bleeding-edge quickshell build from AUR'
+    'ttf-oswald: Oswald display font — required for Marathon Shell bar/launcher'
+    'visual-studio-code-bin: proprietary VSCode with full Marketplace support'
+    'gradia: screenshot annotation (screenshot keybind target)'
+    'fuzzel: fallback app launcher'
+    'foot: lightweight fallback terminal'
+    'hyprpicker: colour picker'
+    'wlogout: graphical logout screen'
+    'network-manager-applet: nm-applet for system tray'
+)
+
+# ── Build dependencies ────────────────────────────────────────────────────
+makedepends=('git')
+
+# No upstream source — built from the local repo tree.
+# Run makepkg from inside pkg/ ; $startdir points here.
+source=()
+sha256sums=()
+
+# ── Build ─────────────────────────────────────────────────────────────────
+_repodir="$(dirname "$startdir")"
+
+prepare() {
+    # Verify we can find the repo root
+    [[ -f "$_repodir/VERSION" ]] || {
+        echo "ERROR: Run makepkg from inside the pkg/ directory."
+        exit 1
+    }
+}
+
+package() {
+    local share="$pkgdir/usr/share/$pkgname"
+    local bin="$pkgdir/usr/bin"
+
+    install -dm755 "$share"
+    install -dm755 "$bin"
+
+    # Install dotfiles, themes, plugins source
+    cp -r "$_repodir/dotfiles" "$share/"
+    cp -r "$_repodir/themes"   "$share/"
+    cp -r "$_repodir/plugins"  "$share/"
+
+    install -Dm644 "$_repodir/VERSION"    "$share/VERSION"
+    install -Dm644 "$_repodir/CHANGELOG.md" "$share/CHANGELOG.md"
+    install -Dm644 "$_repodir/README.md"  "$share/README.md"
+
+    # Install the setup scripts
+    install -Dm755 "$_repodir/install.sh" "$share/install.sh"
+    install -Dm755 "$_repodir/install.nu" "$share/install.nu"
+
+    # Install the user-facing setup launcher to PATH
+    install -Dm755 "$startdir/fuleco-shell-setup" "$bin/fuleco-shell-setup"
+}

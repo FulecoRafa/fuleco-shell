@@ -1,37 +1,31 @@
--- fuleco-shell color palette (Catppuccin Mocha base)
+-- fuleco-shell color palette — Marathon Shell design
 -- require("colors") returns this table
 
 return {
-    -- Base surfaces
-    base     = "rgb(1e1e2e)",
-    mantle   = "rgb(181825)",
-    crust    = "rgb(11111b)",
+    -- Base surfaces (pure black)
+    base     = "rgb(000000)",
+    mantle   = "rgb(0a0a0a)",
+    crust    = "rgb(000000)",
 
-    -- Surfaces / overlays
-    surface0 = "rgb(313244)",
-    surface1 = "rgb(45475a)",
-    surface2 = "rgb(585b70)",
-    overlay0 = "rgb(6c7086)",
-    overlay1 = "rgb(7f849c)",
-    overlay2 = "rgb(9399b2)",
+    -- Surfaces
+    surface0 = "rgb(111111)",
+    surface1 = "rgb(1a1a1a)",
+    surface2 = "rgb(252525)",
+    overlay0 = "rgb(6b6b5c)",
+    overlay1 = "rgb(8a8a7a)",
 
-    -- Text
-    text     = "rgb(cdd6f4)",
-    subtext0 = "rgb(a6adc8)",
-    subtext1 = "rgb(bac2de)",
+    -- Text (warm cream)
+    text     = "rgb(f1f1e3)",
+    subtext0 = "rgb(6b6b5c)",
+    subtext1 = "rgb(9a9a8a)",
 
-    -- Accent (mauve — change to taste)
-    accent   = "rgba(cba6f7ff)",
-    accent2  = "rgba(89b4faff)",   -- blue secondary
+    -- Accent (electric lime — primary brand color)
+    accent   = "rgba(caf03aff)",
+    accent2  = "rgba(a8c82eff)",
 
     -- Semantic
-    red      = "rgba(f38ba8ff)",
-    yellow   = "rgba(f9e2afff)",
-    green    = "rgba(a6e3a1ff)",
-    blue     = "rgba(89b4faff)",
-    sky      = "rgba(89dcebff)",
-    teal     = "rgba(94e2d5ff)",
-    pink     = "rgba(f5c2e7ff)",
-    mauve    = "rgba(cba6f7ff)",
-    peach    = "rgba(fab387ff)",
+    red      = "rgba(f05a5aff)",
+    yellow   = "rgba(f0c53aff)",
+    green    = "rgba(caf03aff)",
+    blue     = "rgba(3ab4f0ff)",
 }

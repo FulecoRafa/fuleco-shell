@@ -1,17 +1,16 @@
-/* fuleco-shell GTK3 theme overrides
-   Place this at ~/.config/gtk-3.0/gtk.css (symlinked by install.nu)
-   Targets GTK3 apps like Thunar, etc. */
+/* fuleco-shell GTK3 theme overrides — Marathon Shell palette
+   Place this at ~/.config/gtk-3.0/gtk.css (symlinked by install.nu) */
 
-@define-color accent_color #cba6f7;
-@define-color window_bg_color #1e1e2e;
-@define-color window_fg_color #cdd6f4;
-@define-color view_bg_color #181825;
-@define-color view_fg_color #cdd6f4;
-@define-color headerbar_bg_color #181825;
-@define-color headerbar_fg_color #cdd6f4;
-@define-color sidebar_bg_color #181825;
-@define-color card_bg_color #313244;
-@define-color popover_bg_color #313244;
+@define-color accent_color #caf03a;
+@define-color window_bg_color #000000;
+@define-color window_fg_color #f1f1e3;
+@define-color view_bg_color #0a0a0a;
+@define-color view_fg_color #f1f1e3;
+@define-color headerbar_bg_color #0a0a0a;
+@define-color headerbar_fg_color #f1f1e3;
+@define-color sidebar_bg_color #0a0a0a;
+@define-color card_bg_color #111111;
+@define-color popover_bg_color #111111;
 
 /* Rounded windows */
 window, .window {
@@ -20,9 +19,9 @@ window, .window {
 
 /* Scrollbars */
 scrollbar slider {
-    background-color: #45475a;
+    background-color: #252525;
     border-radius: 4px;
     min-width: 6px;
     min-height: 6px;
 }
-scrollbar slider:hover { background-color: #585b70; }
+scrollbar slider:hover { background-color: #6b6b5c; }

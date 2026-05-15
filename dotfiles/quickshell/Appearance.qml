@@ -1,42 +1,55 @@
-// Global appearance constants — import this singleton anywhere
+// Marathon Shell design tokens — import this singleton anywhere
 pragma Singleton
 import QtQuick
 
 QtObject {
-    // Palette (matches themes/hypr/colors.lua)
-    readonly property color base:     "#1e1e2e"
-    readonly property color mantle:   "#181825"
-    readonly property color crust:    "#11111b"
-    readonly property color surface0: "#313244"
-    readonly property color surface1: "#45475a"
-    readonly property color overlay0: "#6c7086"
-    readonly property color text:     "#cdd6f4"
-    readonly property color subtext0: "#a6adc8"
-    readonly property color accent:   "#cba6f7"
-    readonly property color accent2:  "#89b4fa"
-    readonly property color red:      "#f38ba8"
-    readonly property color green:    "#a6e3a1"
-    readonly property color yellow:   "#f9e2af"
-    readonly property color peach:    "#fab387"
+    // ── Palette (exact design CSS vars) ──────────────────────────────────
+    readonly property color bg:          "#000000"   // --bg
+    readonly property color bg1:         "#0a0a07"   // --bg-1
+    readonly property color bg2:         "#14140e"   // --bg-2
+    readonly property color dim:         "#6b6b5c"   // --dim
+    readonly property color dim2:        "#3a3a32"   // --dim-2
+    readonly property color fg:          "#f1f1e3"   // --fg
+    readonly property color fg2:         "#c6c6b5"   // --fg-2
+    readonly property color ink:         "#07070a"   // --ink (text on lime)
+    readonly property color lime:        "#caf03a"   // --lime
+    readonly property color lime2:       "#a8c82e"   // --lime-2 (approx oklch(0.86 0.22 122))
+    readonly property color red:         "#c04545"   // --red  (approx oklch(0.66 0.22 22))
+    readonly property color line:        Qt.rgba(241/255, 241/255, 227/255, 0.16)   // --line
+    readonly property color lineStrong:  Qt.rgba(241/255, 241/255, 227/255, 0.55)  // --line-strong
 
-    // Layout
-    readonly property int barHeight:   36
-    readonly property int radius:       8
-    readonly property int spacing:      8
-    readonly property int paddingH:    12
-    readonly property int paddingV:     6
+    // ── Aliases for consistency with existing code ──────────────────────
+    readonly property color base:     bg
+    readonly property color surface0: bg1
+    readonly property color surface1: bg2
+    readonly property color overlay0: dim
+    readonly property color text:     fg
+    readonly property color accent:   lime
+    readonly property color accent2:  lime2
 
-    // Typography
-    readonly property string fontFamily: "Inter"
-    readonly property int fontSizeSmall:  11
-    readonly property int fontSizeBase:   13
-    readonly property int fontSizeLarge:  15
+    // ── Layout ───────────────────────────────────────────────────────────
+    readonly property int barHeight:  44    // matches m-bar height
+    readonly property int radius:      0    // design is sharp — no rounding
+    readonly property int spacing:     8
+    readonly property int paddingH:   14
+    readonly property int paddingV:   10
 
-    // Transparency
-    readonly property color barBg: Qt.rgba(
-        parseInt("1e", 16) / 255,
-        parseInt("1e", 16) / 255,
-        parseInt("2e", 16) / 255,
-        0.85
-    )
+    // ── Typography ───────────────────────────────────────────────────────
+    readonly property string fontDisplay: "Oswald, CaskaydiaCove Nerd Font, sans-serif"
+    readonly property string fontMono:    "JetBrains Mono, CaskaydiaCove Nerd Font Mono, monospace"
+    readonly property string fontPix:     "VT323, JetBrains Mono, monospace"
+
+    // Compat aliases
+    readonly property string fontFamily:      fontDisplay
+    readonly property string fontFamilyMono:  fontMono
+    readonly property string fontFamilyRetro: fontPix
+
+    readonly property int fontSizeXS:    9
+    readonly property int fontSizeSmall: 11
+    readonly property int fontSizeBase:  12
+    readonly property int fontSizeMid:   14
+    readonly property int fontSizeLarge: 16
+
+    // ── Bar bg (solid black, not translucent) ────────────────────────────
+    readonly property color barBg: bg
 }

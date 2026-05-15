@@ -1,33 +1,22 @@
-// Right side of bar: battery, volume, network, tray
+// Right status: wifi · bt · battery%
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
-import Quickshell.Wayland
-
 import "../../"
+import "../../components"
 
 RowLayout {
-    spacing: Appearance.spacing / 2
+    spacing: 8
 
-    // System tray
-    Repeater {
-        model: SystemTrayModel { }
-        delegate: TrayIcon { required property var modelData; trayEntry: modelData }
-    }
+    PixIcon { iconName: "wifi"; size: 12; color: Appearance.lime }
+    PixIcon { iconName: "bt";   size: 12; color: Appearance.lime }
 
-    // Battery (stub — wire up UPower service when ready)
-    Text {
-        id: batteryLabel
-        text: "🔋"
-        color: Appearance.text
-        font.pixelSize: Appearance.fontSizeBase
-        visible: false   // enable when BatteryService is implemented
-    }
-
-    // Volume indicator (stub)
-    Text {
-        text: "󰕾"
-        color: Appearance.subtext0
-        font { family: "Symbols Nerd Font"; pixelSize: Appearance.fontSizeBase }
+    RowLayout {
+        spacing: 4
+        PixIcon { iconName: "battery"; size: 14; color: Appearance.lime }
+        Text {
+            text:  "76%"   // TODO: wire BatteryService
+            color: Appearance.fg2
+            font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeSmall }
+        }
     }
 }

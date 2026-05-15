@@ -24,6 +24,12 @@ hl.bind(mod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
+-- Helix-style focus (hjkl)
+hl.bind(mod .. " + h", hl.dsp.focus({ direction = "left" }))
+hl.bind(mod .. " + l", hl.dsp.focus({ direction = "right" }))
+hl.bind(mod .. " + k", hl.dsp.focus({ direction = "up" }))
+hl.bind(mod .. " + j", hl.dsp.focus({ direction = "down" }))
+
 -- Move windows
 hl.bind(mod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }))
 hl.bind(mod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
@@ -64,5 +70,5 @@ hl.bind("XF86AudioPlay",         hl.dsp.exec_cmd("playerctl play-pause"),  { loc
 hl.bind("XF86AudioPrev",         hl.dsp.exec_cmd("playerctl previous"),    { locked = true })
 
 -- Screenshot
-hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | wl-copy"), { locked = true })
-hl.bind("Print",                hl.dsp.exec_cmd("grim - | wl-copy"),                 { locked = true })
+hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("sh -c 'f=/tmp/screenshot-$(date +%s).png; grim -g \"$(slurp)\" \"$f\" && gradia \"$f\"'"), { locked = true })
+hl.bind("Print",                hl.dsp.exec_cmd("sh -c 'f=/tmp/screenshot-$(date +%s).png; grim \"$f\" && gradia \"$f\"'"),                                     { locked = true })

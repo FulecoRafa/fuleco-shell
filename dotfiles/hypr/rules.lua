@@ -35,5 +35,5 @@ hl.window_rule({
     match = { title = "^Picture.in.Picture$" },
     float     = true,
     pin       = true,
-    keep_ratio = true,
+    keep_aspect_ratio = true,
 })

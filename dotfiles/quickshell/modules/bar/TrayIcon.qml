@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Services.SystemTray
 
 import "../../"
@@ -22,8 +23,11 @@ Item {
         onClicked: (event) => {
             if (event.button === Qt.LeftButton)
                 trayEntry.activate()
+            else if (trayEntry.hasMenu)
+                trayEntry.display(root.QsWindow.window, 0, root.height)
             else
                 trayEntry.secondaryActivate()
         }
+        onWheel: wheel => trayEntry.scroll(wheel.angleDelta.y, false)
     }
 }

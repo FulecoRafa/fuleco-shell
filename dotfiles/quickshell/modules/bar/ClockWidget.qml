@@ -10,15 +10,15 @@ RowLayout {
     SystemClock { id: clock; precision: SystemClock.Seconds }
 
     Text {
-        text:  Qt.formatTime(clock.time, "HH:mm")
+        text:  Qt.formatTime(clock.date, "HH:mm")
         color: Appearance.fg
         font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeLarge; weight: Font.Normal }
         Layout.alignment: Qt.AlignVCenter
     }
 
     Text {
-        text:  Qt.formatDate(clock.time, "ddd").toUpperCase()
-              + "." + Qt.formatDate(clock.time, "MM.dd")
+        text:  Qt.formatDate(clock.date, "ddd").toUpperCase()
+              + "." + Qt.formatDate(clock.date, "MM.dd")
         color: Appearance.dim
         font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeSmall }
         Layout.alignment: Qt.AlignVCenter

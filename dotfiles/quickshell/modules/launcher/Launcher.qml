@@ -56,7 +56,7 @@ PopupWindow {
                         text:  "LAUNCHER"
                         color: Appearance.fg
                         font { family: Appearance.fontDisplay; pixelSize: 22; weight: Font.Bold }
-                        letterSpacing: 1
+                        font.letterSpacing: 1
                     }
                     Text {
                         text:  "// QUERY"
@@ -71,7 +71,7 @@ PopupWindow {
                     text:  "SECT.A1 / 089"
                     color: Appearance.dim
                     font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-                    letterSpacing: 2
+                    font.letterSpacing: 2
                 }
             }
 
@@ -115,7 +115,7 @@ PopupWindow {
                     text:  String(appGrid.visibleCount).padStart(2, "0") + " HITS"
                     color: Appearance.dim
                     font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-                    letterSpacing: 2
+                    font.letterSpacing: 2
                 }
             }
 
@@ -170,7 +170,7 @@ PopupWindow {
                 spacing: 8
 
                 Text { text: "//"; color: Appearance.lime; font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS } }
-                Text { text: "ACTIONS"; color: Appearance.dim; font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }; letterSpacing: 2 }
+                Text { text: "ACTIONS"; color: Appearance.dim; font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }; font.letterSpacing: 2 }
                 Rectangle { Layout.fillWidth: true; height: 1; color: Appearance.dim2 }
             }
 
@@ -207,14 +207,14 @@ PopupWindow {
                     text:  "↑↓ NAV · ⏎ EXEC · ESC EXIT"
                     color: Appearance.dim
                     font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-                    letterSpacing: 2
+                    font.letterSpacing: 2
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text:  "BUILD 28.93"
                     color: Appearance.dim
                     font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-                    letterSpacing: 2
+                    font.letterSpacing: 2
                 }
             }
         }

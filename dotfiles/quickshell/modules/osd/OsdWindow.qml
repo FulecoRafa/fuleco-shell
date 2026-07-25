@@ -9,11 +9,12 @@ import "../../components"
 PanelWindow {
     id: root
 
-    anchors { bottom: true; horizontalCenter: true }
+    // A layer-shell surface anchored only to the bottom is centered horizontally.
+    anchors { bottom: true }
     margins.bottom: 56
 
-    width:  504
-    height: 96
+    implicitWidth:  504
+    implicitHeight: 96
     color:  "transparent"
 
     visible: osdTimer.running
@@ -78,7 +79,7 @@ PanelWindow {
                             text:  root.config[root.kind]?.name ?? ""
                             color: Appearance.lime
                             font { family: Appearance.fontDisplay; pixelSize: Appearance.fontSizeMid; weight: Font.Medium }
-                            letterSpacing: 1
+                            font.letterSpacing: 1
                         }
                         Text {
                             text:  "// " + (root.config[root.kind]?.unit ?? "")

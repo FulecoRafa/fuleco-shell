@@ -7,15 +7,14 @@ import Quickshell.Wayland
 import QtQuick
 
 import "modules/bar"
+import "modules/controlcenter"
 import "modules/notifications"
 import "modules/osd"
 import "services"
 
 ShellRoot {
-    // Global services (single instances)
-    HyprlandService { id: hyprlandSvc }
-    AudioService     { id: audioSvc }
-    BrightnessService { id: brightnessSvc }
+    // Shared overlays controlled by the bar.
+    ControlCenter {}
 
     // Bar on every screen
     Variants {
@@ -26,9 +25,8 @@ ShellRoot {
             screen: modelData
 
             anchors { top: true; left: true; right: true }
-            height: Appearance.barHeight
+            implicitHeight: Appearance.barHeight
             color:  "transparent"
-            exclusionMode: ExclusionMode.Exclusive
 
             Bar { anchors.fill: parent }
         }

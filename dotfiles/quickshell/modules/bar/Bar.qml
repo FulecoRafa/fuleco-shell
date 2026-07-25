@@ -4,9 +4,11 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Services.SystemTray
 
 import "../../"
 import "../../components"
+import "../../services"
 import "../workspaces"
 
 Rectangle {
@@ -32,7 +34,7 @@ Rectangle {
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Quickshell.ipc("toggleLauncher")
+                    onClicked: Quickshell.execDetached(["fuzzel"])
                 }
             }
 
@@ -64,7 +66,7 @@ Rectangle {
                     text:  "//FOCUSED"
                     color: Appearance.lime
                     font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS; weight: Font.Medium }
-                    letterSpacing: 1
+                    font.letterSpacing: 1
                 }
             }
 
@@ -81,10 +83,10 @@ Rectangle {
                 }
 
                 Text {
-                    text:  HyprlandData.activeWindow?.title?.toUpperCase() ?? "─"
+                    text:  Hyprland.activeToplevel?.title?.toUpperCase() ?? "─"
                     color: Appearance.fg
                     font { family: Appearance.fontDisplay; pixelSize: Appearance.fontSizeMid; weight: Font.Medium }
-                    letterSpacing: 1
+                    font.letterSpacing: 1
                     elide: Text.ElideRight
                     Layout.fillWidth: true
                 }
@@ -104,21 +106,51 @@ Rectangle {
                 spacing: 4
                 Layout.alignment: Qt.AlignVCenter
 
-                TrayButton { iconName: "bell";  onClicked: Quickshell.ipc("toggleNotifications") }
-                TrayButton { iconName: "ram";   onClicked: Quickshell.ipc("toggleToggles") }
-                TrayButton { iconName: "vpn";   active: true; onClicked: Quickshell.ipc("toggleToggles") }
+                Repeater {
+                    model: SystemTray.items
+                    delegate: TrayIcon {
+                        required property var modelData
+                        trayEntry: modelData
+                    }
+                }
+
+                TrayButton {
+                    iconName: "bell"
+                    active: NotificationService.count > 0
+                    onClicked: ShellState.toggle("notifications")
+                }
+                TrayButton {
+                    iconName: "ram"
+                    active: SystemStatusService.memoryPercent >= 80
+                    onClicked: ShellState.toggle("toggles")
+                }
+                TrayButton {
+                    iconName: "vpn"
+                    active: SystemStatusService.connected
+                    onClicked: ShellState.toggle("toggles")
+                }
             }
 
             // Clock (clickable — opens dashboard)
-            ClockWidget {
+            Item {
+                implicitWidth: clockWidget.implicitWidth
+                implicitHeight: clockWidget.implicitHeight
                 Layout.alignment: Qt.AlignVCenter
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Quickshell.ipc("toggleDashboard") }
+
+                ClockWidget {
+                    id: clockWidget
+                    anchors.fill: parent
+                }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.toggle("dashboard") }
             }
 
             // Status icons (clickable — opens quick toggles)
-            StatusRow {
+            Item {
+                implicitWidth: statusRow.implicitWidth
+                implicitHeight: statusRow.implicitHeight
                 Layout.alignment: Qt.AlignVCenter
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Quickshell.ipc("toggleToggles") }
+
+                StatusRow { id: statusRow; anchors.fill: parent }
             }
 
             // Power button
@@ -135,7 +167,7 @@ Rectangle {
                     color:    powerHover.containsMouse ? Appearance.lime : Appearance.dim
                 }
 
-                MouseArea { id: powerHover; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Quickshell.ipc("toggleSession") }
+                MouseArea { id: powerHover; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.toggle("session") }
             }
         }
     }

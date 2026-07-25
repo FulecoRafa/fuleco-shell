@@ -12,10 +12,18 @@ local c = require("colors")
 ------------------
 
 hl.monitor({
+    output   = "Virtual-1",
+    mode     = "1920x1080@60",
+    position = "0x0",
+    scale    = 1,
+})
+
+-- Fallback for physical machines and other hypervisors.
+hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
+    scale    = 1,
 })
 
 -------------------
@@ -23,8 +31,8 @@ hl.monitor({
 -------------------
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("quickshell -c fuleco")
-    hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP XDG_SESSION_TYPE QT_QPA_PLATFORM QT_QPA_PLATFORMTHEME QT_STYLE_OVERRIDE QT_ICON_THEME GTK_THEME XCURSOR_THEME XCURSOR_SIZE QS_ICON_THEME")
+    hl.exec_cmd("quickshell -p ~/.config/quickshell/shell.qml")
     hl.exec_cmd("hypridle")
 end)
 
@@ -34,7 +42,16 @@ end)
 
 hl.env("XCURSOR_SIZE",    "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("XCURSOR_THEME",   "breeze_cursors")
+hl.env("QS_ICON_THEME",   "Fuleco")
+hl.env("QT_ICON_THEME",   "Fuleco")
+hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
+hl.env("XDG_SESSION_DESKTOP", "Hyprland")
+hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("QT_QPA_PLATFORM", "wayland")
+hl.env("QT_QPA_PLATFORMTHEME", "kde")
+hl.env("QT_STYLE_OVERRIDE", "Breeze")
+hl.env("GTK_THEME", "Adwaita:dark")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 
 -----------------------
@@ -99,11 +116,20 @@ hl.config({
 ---- ANIMATIONS ----
 --------------------
 
-hl.bezier("smooth",       0.05, 0.9,  0.1,  1.05)
-hl.bezier("almostLinear", 0.5,  1,    0.6,  1)
-hl.bezier("quick",        0.15, 0,    0.1,  1)
+hl.curve("smooth", {
+    type = "bezier",
+    points = { { 0.05, 0.9 }, { 0.1, 1.05 } },
+})
+hl.curve("almostLinear", {
+    type = "bezier",
+    points = { { 0.5, 1 }, { 0.6, 1 } },
+})
+hl.curve("quick", {
+    type = "bezier",
+    points = { { 0.15, 0 }, { 0.1, 1 } },
+})
 
-hl.animation({ leaf = "global",        enabled = true })
+hl.animation({ leaf = "global",        enabled = true, speed = 10, bezier = "default" })
 hl.animation({ leaf = "windows",       enabled = true, speed = 5,    bezier = "smooth" })
 hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4,    bezier = "smooth",       style = "slide" })
 hl.animation({ leaf = "windowsOut",    enabled = true, speed = 4,    bezier = "almostLinear", style = "popin 80%" })

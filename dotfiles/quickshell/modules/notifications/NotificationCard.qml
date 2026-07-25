@@ -35,7 +35,7 @@ Rectangle {
                 text:  (notification.appName + " · " + notification.summary).toUpperCase().slice(0, 20)
                 color: isWarn ? Appearance.red : Appearance.lime
                 font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-                letterSpacing: 2
+                font.letterSpacing: 2
                 Layout.fillWidth: true
             }
 
@@ -43,7 +43,7 @@ Rectangle {
                 text:  "NOW"
                 color: Appearance.dim
                 font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-                letterSpacing: 2
+                font.letterSpacing: 2
             }
         }
 
@@ -81,12 +81,23 @@ Rectangle {
                 Text {
                     id: ackLabel
                     anchors.centerIn: parent
-                    text:  isWarn ? "ACK" : "OPEN"
+                    text: notification.actions.length > 0
+                          ? notification.actions[0].text.toUpperCase()
+                          : (isWarn ? "ACK" : "OPEN")
                     color: Appearance.ink
                     font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS; weight: Font.Bold }
-                    letterSpacing: 2
+                    font.letterSpacing: 2
                 }
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: notification.dismiss() }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        if (notification.actions.length > 0)
+                            notification.actions[0].invoke()
+                        else
+                            notification.dismiss()
+                    }
+                }
             }
 
             // Dismiss
@@ -103,7 +114,7 @@ Rectangle {
                     text:  "DISMISS"
                     color: Appearance.dim
                     font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-                    letterSpacing: 2
+                    font.letterSpacing: 2
                 }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: notification.dismiss() }
             }
@@ -113,6 +124,6 @@ Rectangle {
     Timer {
         interval: notification.expireTimeout > 0 ? notification.expireTimeout : 5000
         running:  true
-        onTriggered: notification.dismiss()
+        onTriggered: notification.expire()
     }
 }

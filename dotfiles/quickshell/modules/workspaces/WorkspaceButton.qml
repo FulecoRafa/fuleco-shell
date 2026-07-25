@@ -1,5 +1,6 @@
 // Workspace button — "01" "02" mono, active = lime fill, occupied = lime border
 import QtQuick
+import Quickshell
 import Quickshell.Hyprland
 import "../../"
 
@@ -22,12 +23,15 @@ Rectangle {
         text:  String(workspace.id).padStart(2, "0")
         color: active ? Appearance.ink : (occupied ? Appearance.fg : Appearance.dim)
         font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeSmall; weight: Font.Normal }
-        letterSpacing: 1
+        font.letterSpacing: 1
     }
 
     MouseArea {
         anchors.fill: parent
         cursorShape:  Qt.PointingHandCursor
-        onClicked:    Hyprland.dispatch("workspace " + workspace.id)
+        onClicked: Quickshell.execDetached([
+            "hyprctl", "dispatch",
+            "hl.dsp.focus({ workspace = " + workspace.id + " })"
+        ])
     }
 }

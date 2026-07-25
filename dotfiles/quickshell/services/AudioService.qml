@@ -5,8 +5,14 @@ import Quickshell
 import Quickshell.Services.Pipewire
 
 Scope {
-    readonly property PwNode sink:   PwObjectTracker { ids: [PipeWire.defaultAudioSink?.id   ?? -1] }.objects[0] ?? null
-    readonly property PwNode source: PwObjectTracker { ids: [PipeWire.defaultAudioSource?.id ?? -1] }.objects[0] ?? null
+    id: root
+
+    readonly property PwNode sink: Pipewire.defaultAudioSink
+    readonly property PwNode source: Pipewire.defaultAudioSource
+
+    PwObjectTracker {
+        objects: [root.sink, root.source]
+    }
 
     readonly property real  volume: sink?.audio?.volume ?? 0
     readonly property bool  muted:  sink?.audio?.muted  ?? false

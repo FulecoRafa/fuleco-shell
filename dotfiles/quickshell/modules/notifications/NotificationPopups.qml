@@ -1,19 +1,11 @@
 // Notification popup manager — stub, expand with full design later
 import QtQuick
 import Quickshell
-import Quickshell.Services.Notifications
 
 import "../../"
+import "../../services"
 
 Scope {
-    NotificationServer {
-        id: notifServer
-        actionNamesEnabled:  true
-        bodyMarkupEnabled:   true
-        bodyHyperlinksEnabled: true
-        imageSupportEnabled: true
-    }
-
     Variants {
         model: Quickshell.screens
 
@@ -25,8 +17,8 @@ Scope {
             margins.top:   Appearance.barHeight + Appearance.spacing
             margins.right: Appearance.spacing
 
-            width:  320
-            height: notifColumn.implicitHeight
+            implicitWidth:  320
+            implicitHeight: notifColumn.implicitHeight
             color:  "transparent"
 
             Column {
@@ -35,7 +27,7 @@ Scope {
                 width: parent.width
 
                 Repeater {
-                    model: notifServer.trackedNotifications
+                    model: NotificationService.notifications
 
                     delegate: NotificationCard {
                         required property var modelData

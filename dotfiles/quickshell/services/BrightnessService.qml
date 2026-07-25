@@ -19,12 +19,14 @@ Scope {
         }
     }
 
+    Process {
+        id: setProc
+    }
+
     function set(value) {
         brightness = Math.max(0.05, Math.min(1, value))
-        Process {
-            command: ["brightnessctl", "set", Math.round(brightness * 100) + "%"]
-            running: true
-        }
+        setProc.command = ["brightnessctl", "set", Math.round(brightness * 100) + "%"]
+        setProc.running = true
     }
 
     function adjust(delta) { set(brightness + delta) }

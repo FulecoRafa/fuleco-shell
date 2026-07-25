@@ -27,7 +27,7 @@ Rectangle {
         text:  String(appIndex + 1).padStart(2, "0")
         color: (root.active || hov.containsMouse) ? Qt.rgba(Appearance.ink.r, Appearance.ink.g, Appearance.ink.b, 0.75) : Qt.rgba(Appearance.fg.r, Appearance.fg.g, Appearance.fg.b, 0.5)
         font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-        letterSpacing: 2
+        font.letterSpacing: 2
     }
 
     // Glyph (center)
@@ -48,7 +48,7 @@ Rectangle {
             text:  app.name ?? ""
             color: (root.active || hov.containsMouse) ? Appearance.ink : Appearance.fg
             font { family: Appearance.fontDisplay; pixelSize: 12; weight: Font.Medium }
-            letterSpacing: 1
+            font.letterSpacing: 1
             Layout.fillWidth: true
             elide: Text.ElideRight
         }
@@ -57,7 +57,7 @@ Rectangle {
             text:  app.code ?? ""
             color: (root.active || hov.containsMouse) ? Qt.rgba(Appearance.ink.r, Appearance.ink.g, Appearance.ink.b, 0.65) : Appearance.dim
             font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-            letterSpacing: 2
+            font.letterSpacing: 2
             Layout.fillWidth: true
         }
     }

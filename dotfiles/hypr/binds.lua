@@ -70,5 +70,5 @@ hl.bind("XF86AudioPlay",         hl.dsp.exec_cmd("playerctl play-pause"),  { loc
 hl.bind("XF86AudioPrev",         hl.dsp.exec_cmd("playerctl previous"),    { locked = true })
 
 -- Screenshot
-hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("sh -c 'f=/tmp/screenshot-$(date +%s).png; grim -g \"$(slurp)\" \"$f\" && gradia \"$f\"'"), { locked = true })
+hl.bind(mod .. " + SHIFT + 2", hl.dsp.exec_cmd("sh -c 'f=/tmp/screenshot-$(date +%s).png; grim -g \"$(slurp)\" \"$f\" && gradia \"$f\"'"), { locked = true })
 hl.bind("Print",                hl.dsp.exec_cmd("sh -c 'f=/tmp/screenshot-$(date +%s).png; grim \"$f\" && gradia \"$f\"'"),                                     { locked = true })

@@ -40,14 +40,14 @@ Rectangle {
                 text:  action.name ?? ""
                 color: Appearance.fg
                 font { family: Appearance.fontDisplay; pixelSize: Appearance.fontSizeMid; weight: Font.Medium }
-                letterSpacing: 1
+                font.letterSpacing: 1
             }
 
             Text {
                 text:  action.desc ?? ""
                 color: Appearance.dim
                 font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-                letterSpacing: 2
+                font.letterSpacing: 2
             }
         }
 
@@ -55,7 +55,7 @@ Rectangle {
             text:  "EXEC →"
             color: Appearance.dim
             font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS }
-            letterSpacing: 2
+            font.letterSpacing: 2
         }
     }
 

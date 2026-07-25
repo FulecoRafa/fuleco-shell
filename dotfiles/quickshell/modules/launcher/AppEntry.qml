@@ -57,7 +57,7 @@ Rectangle {
                 text:  (app.name ?? "").toUpperCase()
                 color: hovered ? Appearance.text : Appearance.subtext1
                 font { family: Appearance.fontFamily; pixelSize: Appearance.fontSizeBase; weight: Font.Medium }
-                letterSpacing: 1
+                font.letterSpacing: 1
                 elide: Text.ElideRight
                 Layout.fillWidth: true
             }

@@ -5,9 +5,9 @@ import Quickshell
 import Quickshell.Hyprland
 
 Scope {
-    readonly property var activeWindow:    HyprlandData.activeWindow
-    readonly property var focusedMonitor:  HyprlandData.focusedMonitor
+    readonly property var activeWindow:    Hyprland.activeToplevel
+    readonly property var focusedMonitor:  Hyprland.focusedMonitor
     readonly property var workspaces:      Hyprland.workspaces
 
-    function dispatch(cmd) { Hyprland.dispatch(cmd) }
+    function dispatchLua(cmd) { Quickshell.execDetached(["hyprctl", "dispatch", cmd]) }
 }

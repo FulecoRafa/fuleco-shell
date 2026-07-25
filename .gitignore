@@ -16,6 +16,9 @@ compile_commands.json
 # Nix
 result
 .direnv/
+vm/*.iso
+vm/*.vhdx
+vm/*.avhdx
 
 # macOS (development host)
 .DS_Store

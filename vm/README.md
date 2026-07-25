@@ -1,105 +1,73 @@
-# VM — CachyOS dev environment
+# NixOS development VM on Hyper-V
 
-Hyper-V virtual machine for iterating on the fuleco-shell configuration before deploying
-to real hardware.
+This VM installs the `fuleco-shell-vm` host from the sibling `nix-config`
+repository and consumes the flake exported by this repository.
 
 ## Requirements
 
-- Windows 11 with **Hyper-V enabled** (Pro/Enterprise/Education)
-- Git Bash or WSL for running `.sh` scripts
-- The CachyOS ISO (downloaded via `download-iso.sh`)
+- Windows 11 Pro/Enterprise/Education with Hyper-V enabled
+- Git Bash or WSL to run the shell helpers
+- Both repositories pushed to URLs accessible by the NixOS installer
 
-Enable Hyper-V if not already on (requires reboot):
+Enable Hyper-V from an Administrator PowerShell and reboot if necessary:
+
 ```powershell
-# Run as Administrator
 Enable-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All -NoRestart
 ```
 
-## Quick start
+## Create and install
 
 ```bash
-# 1. Download CachyOS ISO (~2 GB)
+# Download the current NixOS unstable minimal ISO.
 bash vm/download-iso.sh
-
-# 2. Create the Hyper-V VM (run as Administrator in PowerShell)
-powershell -ExecutionPolicy Bypass -File vm\create-vm.ps1
-
-# 3. Install CachyOS in the VM
-vmconnect.exe localhost fuleco-shell-dev
-# Follow the CachyOS installer. Create user: user / set a password.
-
-# 4. Inside the VM, run the provisioner
-bash ~/fuleco-shell/vm/provision.sh   # clones repo + installs everything
-
-# 5. Reboot the VM, then start Hyprland
-sudo reboot
-# after reboot, log in on TTY1:
-Hyprland
 ```
 
-## Daily workflow
+```powershell
+# Run from an Administrator PowerShell.
+powershell -ExecutionPolicy Bypass -File vm\create-vm.ps1
+vmconnect.exe localhost fuleco-shell-nixos
+```
 
-Edit files on the host, push to the VM with:
+In the NixOS installer console:
 
 ```bash
-# Sync only
-bash vm/sync.sh
+nix-shell -p git
+git clone https://github.com/fulecorafa/fuleco-shell /tmp/fuleco-shell-bootstrap
+sudo bash /tmp/fuleco-shell-bootstrap/vm/provision.sh
+```
 
-# Sync + restart quickshell
+Set `NIX_CONFIG_URL` or `FULECO_SHELL_URL` before running the provisioner when
+testing forks. The provisioner asks for an explicit `/dev/sda` confirmation
+before partitioning, installs `.#fuleco-shell-vm`, and never touches host disks.
+
+After installation, eject `vm/nixos.iso` from the VM's DVD drive and reboot.
+The desktop starts automatically as user `fuleco`; its initial password is
+`fuleco`.
+
+## Access and iteration
+
+Find the guest address from PowerShell:
+
+```powershell
+Get-VMNetworkAdapter -VMName "fuleco-shell-nixos" | Select-Object IPAddresses
+```
+
+Save that address for the sync helper:
+
+```bash
+mkdir -p ~/.config
+printf '%s\n' '172.x.x.x' > ~/.config/fuleco-vm
 bash vm/sync.sh --restart
 ```
 
-The VM host is resolved in this order:
-1. `VM_HOST` environment variable
-2. `~/.config/fuleco-vm` file (put the VM's IP there)
-3. `cachyos-dev.local` via mDNS (works after avahi is running in the VM)
+SSH is enabled. `wayvnc` is installed for cases where VMConnect cannot render
+Hyprland through Hyper-V's synthetic framebuffer:
 
 ```bash
-# One-time setup: save the VM's IP
-echo "172.x.x.x" > ~/.config/fuleco-vm
-```
-
-## Finding the VM's IP
-
-After the VM boots and is connected to the Default Switch:
-
-```powershell
-Get-VMNetworkAdapter -VMName "fuleco-shell-dev" | Select-Object IPAddresses
-```
-
-Or check inside the VM with `ip addr`.
-
-## SSH access
-
-```bash
-ssh user@cachyos-dev.local   # via mDNS (after avahi is running)
-# or
-ssh user@<vm-ip>
-```
-
-## Display
-
-**VMConnect** (built-in console — always works):
-```
-vmconnect.exe localhost fuleco-shell-dev
-```
-
-**VNC** (full Wayland desktop — requires Hyprland running):
-```bash
-# Inside the VM:
+# Run inside the Hyprland session, then connect a VNC client to port 5900.
 wayvnc 0.0.0.0 5900
-
-# From Windows, connect any VNC client to <vm-ip>:5900
-# e.g. TigerVNC: tvnviewer <vm-ip>::5900
 ```
 
-## Teardown
-
-```powershell
-# Stop VM
-Stop-VM -Name "fuleco-shell-dev" -Force
-
-# Delete VM + disk (irreversible)
-Remove-VM -Name "fuleco-shell-dev" -Force
-Remove-Item vm\cachyos.vhdx
-```
+The VM profile enables software rendering because Hyper-V does not expose a
+normal accelerated Linux GPU. This is intended for interface testing, not
+performance measurements.

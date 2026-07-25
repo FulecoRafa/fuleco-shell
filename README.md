@@ -54,6 +54,29 @@ bash install.sh --dry-run
 bash install.sh
 ```
 
+### NixOS / Home Manager
+
+The flake exports the package and separate NixOS and Home Manager modules. This
+keeps the desktop reusable without depending on this repository's VM setup.
+
+```nix
+{
+  inputs.fuleco-shell.url = "github:fulecorafa/fuleco-shell";
+  inputs.fuleco-shell.inputs.nixpkgs.follows = "nixpkgs";
+
+  # In a NixOS configuration:
+  imports = [ inputs.fuleco-shell.nixosModules.default ];
+  programs.fuleco-shell.enable = true;
+
+  # In the user's Home Manager configuration:
+  imports = [ inputs.fuleco-shell.homeManagerModules.default ];
+  programs.fuleco-shell.enable = true;
+}
+```
+
+For local development, use `path:../fuleco-shell` as the input URL. See
+[`vm/README.md`](./vm/README.md) for the Hyper-V installation workflow.
+
 ### Plugins
 
 ```bash

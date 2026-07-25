@@ -1,12 +1,12 @@
 #Requires -RunAsAdministrator
 # Creates and configures the fuleco-shell-dev Hyper-V VM.
-# Run once before installing CachyOS.
+# Run once before installing NixOS.
 #
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File vm\create-vm.ps1
 
 param(
-    [string]$VmName   = "fuleco-shell-dev",
+    [string]$VmName   = "fuleco-shell-nixos",
     [int]   $RamGB    = 8,
     [int]   $CpuCount = 4,
     [int]   $DiskGB   = 40
@@ -14,8 +14,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$vhdxPath  = Join-Path $scriptDir "cachyos.vhdx"
-$isoPath   = Join-Path $scriptDir "cachyos.iso"
+$vhdxPath  = Join-Path $scriptDir "nixos.vhdx"
+$isoPath   = Join-Path $scriptDir "nixos.iso"
 
 # --- Hyper-V check ---
 $hv = Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Hyper-V-All -ErrorAction SilentlyContinue
@@ -26,7 +26,7 @@ if ((-not $hv) -or ($hv.State -ne "Enabled")) {
 
 # --- ISO check ---
 if (-not (Test-Path $isoPath)) {
-    Write-Error "CachyOS ISO not found at $isoPath. Run: bash vm/download-iso.sh"
+    Write-Error "NixOS ISO not found at $isoPath. Run: bash vm/download-iso.sh"
     exit 1
 }
 
@@ -76,7 +76,7 @@ if ($existingVm) {
 Start-VM -Name $VmName
 
 Write-Host ""
-Write-Host "VM started. Open the console to install CachyOS:"
+Write-Host "VM started. Open the console to install NixOS:"
 Write-Host "  vmconnect.exe localhost '$VmName'"
 Write-Host ""
 Write-Host "After installation, find the VM IP with:"

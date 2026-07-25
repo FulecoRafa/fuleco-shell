@@ -1,0 +1,2449 @@
+schema: 1
+theme: Fuleco
+version: 2.0.0
+license: CC-BY-SA-4.0
+author: Fuleco Shell
+grid: 16
+inherits:
+  - breeze-dark
+  - Adwaita
+  - hicolor
+fallback: status.icon-missing
+
+icons:
+  status.wifi.connected:
+    label: "Wi-Fi conectado"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wireless-signal-excellent-symbolic.svg
+    gtk: network-wireless-signal-excellent-symbolic
+    qt: network-wireless-connected-100
+    aliases: [wifi, network-wireless-symbolic, wifi]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wireless-signal-excellent-symbolic
+  status.wifi.off:
+    label: "Wi-Fi desligado"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wireless-offline-symbolic.svg
+    gtk: network-wireless-offline-symbolic
+    qt: network-wireless-off
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wireless-offline-symbolic
+  status.wifi.disconnected:
+    label: "Wi-Fi sem conexão"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wireless-disconnected-symbolic.svg
+    gtk: network-wireless-disconnected-symbolic
+    qt: network-wireless-disconnected
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wireless-disconnected-symbolic
+  status.network.wired:
+    label: "Rede cabeada"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wired-symbolic.svg
+    gtk: network-wired-symbolic
+    qt: network-wired
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wired-symbolic
+  status.network.disconnected:
+    label: "Rede desconectada"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wired-disconnected-symbolic.svg
+    gtk: network-wired-disconnected-symbolic
+    qt: network-disconnect
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wired-disconnected-symbolic
+  status.network.activity:
+    label: "Tráfego de rede"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-transmit-receive-symbolic.svg
+    gtk: network-transmit-receive-symbolic
+    qt: network-transmit-receive
+    aliases: [net, resource.network, net]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-transmit-receive-symbolic
+  status.vpn.connected:
+    label: "VPN conectada"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-vpn-symbolic.svg
+    gtk: network-vpn-symbolic
+    qt: network-vpn
+    aliases: [vpn, vpn]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-vpn-symbolic
+  status.bluetooth.active:
+    label: "Bluetooth ativo"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/bluetooth-active-symbolic.svg
+    gtk: bluetooth-active-symbolic
+    qt: network-bluetooth-activated-symbolic
+    aliases: [bt, bt]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: bluetooth-active-symbolic
+  status.bluetooth.off:
+    label: "Bluetooth desligado"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/bluetooth-disabled-symbolic.svg
+    gtk: bluetooth-disabled-symbolic
+    qt: network-bluetooth-inactive-symbolic
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: bluetooth-disabled-symbolic
+  status.audio.high:
+    label: "Volume alto"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/audio-volume-high-symbolic.svg
+    gtk: audio-volume-high-symbolic
+    qt: audio-volume-high
+    aliases: [volume, volume]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-volume-high-symbolic
+  status.audio.muted:
+    label: "Áudio mudo"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/audio-volume-muted-symbolic.svg
+    gtk: audio-volume-muted-symbolic
+    qt: audio-volume-muted
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-volume-muted-symbolic
+  status.microphone.high:
+    label: "Microfone ativo"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/audio-input-microphone-symbolic.svg
+    gtk: audio-input-microphone-symbolic
+    qt: audio-input-microphone
+    aliases: [mic, mic]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-input-microphone-symbolic
+  status.microphone.muted:
+    label: "Microfone mudo"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/microphone-disabled-symbolic.svg
+    gtk: microphone-disabled-symbolic
+    qt: microphone-sensitivity-muted-symbolic
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: microphone-disabled-symbolic
+  status.battery.low:
+    label: "Bateria baixa"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-low-symbolic.svg
+    gtk: battery-low-symbolic
+    qt: battery-low
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-low-symbolic
+  status.battery.good:
+    label: "Bateria boa"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-good-symbolic.svg
+    gtk: battery-good-symbolic
+    qt: battery-good
+    aliases: [battery, battery]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-good-symbolic
+  status.battery.full:
+    label: "Bateria cheia"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-full-symbolic.svg
+    gtk: battery-full-symbolic
+    qt: battery-full
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-full-symbolic
+  status.battery.charging:
+    label: "Carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-good-charging-symbolic.svg
+    gtk: battery-good-charging-symbolic
+    qt: battery-good-charging
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-good-charging-symbolic
+  status.brightness.display.high:
+    label: "Brilho da tela"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/display-brightness-symbolic.svg
+    gtk: display-brightness-symbolic
+    qt: video-display-brightness-symbolic
+    aliases: [brightness, brightness]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: display-brightness-symbolic
+  resource.cpu:
+    label: "CPU"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/utilities-system-monitor-symbolic.svg
+    gtk: utilities-system-monitor-symbolic
+    qt: cpu-symbolic
+    aliases: [cpu, cpu]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: utilities-system-monitor-symbolic
+  resource.memory:
+    label: "Memória"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/memory-symbolic.svg
+    gtk: memory-symbolic
+    qt: media-flash-memory-stick
+    aliases: [ram, ram]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: memory-symbolic
+  notification.active:
+    label: "Notificações"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/preferences-system-notifications-symbolic.svg
+    gtk: preferences-system-notifications-symbolic
+    qt: notifications-symbolic
+    aliases: [bell, bell]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: preferences-system-notifications-symbolic
+  notification.unread:
+    label: "Não lidas"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/notification-new-symbolic.svg
+    gtk: notification-new-symbolic
+    qt: notifications-symbolic
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: notification-new-symbolic
+  notification.clear:
+    label: "Limpar notificações"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-clear-all-symbolic.svg
+    gtk: edit-clear-all-symbolic
+    qt: edit-clear-all
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-clear-all-symbolic
+  dialog.information:
+    label: "Informação"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/dialog-information-symbolic.svg
+    gtk: dialog-information-symbolic
+    qt: dialog-information
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: dialog-information-symbolic
+  dialog.warning:
+    label: "Aviso"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/dialog-warning-symbolic.svg
+    gtk: dialog-warning-symbolic
+    qt: dialog-warning
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: dialog-warning-symbolic
+  dialog.error:
+    label: "Erro"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/dialog-error-symbolic.svg
+    gtk: dialog-error-symbolic
+    qt: dialog-error
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: dialog-error-symbolic
+  status.icon-missing:
+    label: "Ícone ausente"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/image-missing-symbolic.svg
+    gtk: image-missing-symbolic
+    qt: unknown
+    aliases: [action.image.missing]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: image-missing-symbolic
+  session.lock:
+    label: "Bloquear"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/system-lock-screen-symbolic.svg
+    gtk: system-lock-screen-symbolic
+    qt: system-lock-screen
+    aliases: [lock, lock]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: system-lock-screen-symbolic
+  session.logout:
+    label: "Encerrar sessão"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/system-log-out-symbolic.svg
+    gtk: system-log-out-symbolic
+    qt: application-exit-symbolic
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: system-log-out-symbolic
+  session.reboot:
+    label: "Reiniciar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/system-reboot-symbolic.svg
+    gtk: system-reboot-symbolic
+    qt: system-reboot
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: system-reboot-symbolic
+  session.shutdown:
+    label: "Desligar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/system-shutdown-symbolic.svg
+    gtk: system-shutdown-symbolic
+    qt: system-shutdown
+    aliases: [power, power]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: system-shutdown-symbolic
+  media.play:
+    label: "Reproduzir"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/media-playback-start-symbolic.svg
+    gtk: media-playback-start-symbolic
+    qt: media-playback-start
+    aliases: [play, play]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: media-playback-start-symbolic
+  media.pause:
+    label: "Pausar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/media-playback-pause-symbolic.svg
+    gtk: media-playback-pause-symbolic
+    qt: media-playback-pause
+    aliases: [pause, pause]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: media-playback-pause-symbolic
+  media.next:
+    label: "Próxima"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/media-skip-forward-symbolic.svg
+    gtk: media-skip-forward-symbolic
+    qt: media-skip-forward
+    aliases: [next, next]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: true
+    fallback: media-skip-forward-symbolic
+  media.previous:
+    label: "Anterior"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/media-skip-backward-symbolic.svg
+    gtk: media-skip-backward-symbolic
+    qt: media-skip-backward
+    aliases: [prev, prev]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: true
+    fallback: media-skip-backward-symbolic
+  action.search:
+    label: "Buscar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/system-search-symbolic.svg
+    gtk: system-search-symbolic
+    qt: edit-find-symbolic
+    aliases: [search, edit-find-symbolic, search]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: system-search-symbolic
+  action.confirm:
+    label: "Confirmar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/object-select-symbolic.svg
+    gtk: object-select-symbolic
+    qt: dialog-ok-symbolic
+    aliases: [check, emblem-ok-symbolic, check]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: object-select-symbolic
+  action.close:
+    label: "Fechar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/window-close-symbolic.svg
+    gtk: window-close-symbolic
+    qt: window-close
+    aliases: [x, window.close, x]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: window-close-symbolic
+  action.cancel:
+    label: "Cancelar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/dialog-cancel-symbolic.svg
+    gtk: dialog-cancel-symbolic
+    qt: dialog-cancel
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: dialog-cancel-symbolic
+  app.terminal:
+    label: "Terminal"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/utilities-terminal.svg
+    gtk: utilities-terminal
+    qt: utilities-terminal
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: utilities-terminal
+  app.files:
+    label: "Arquivos"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/system-file-manager.svg
+    gtk: system-file-manager
+    qt: system-file-manager
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: system-file-manager
+  app.web:
+    label: "Navegador"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/web-browser.svg
+    gtk: web-browser
+    qt: internet-web-browser
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: web-browser
+  app.code:
+    label: "Editor de código"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/text-editor.svg
+    gtk: text-editor
+    qt: accessories-text-editor
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: text-editor
+  app.video:
+    label: "Vídeo"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/applications-multimedia.svg
+    gtk: applications-multimedia
+    qt: applications-multimedia
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: applications-multimedia
+  app.music:
+    label: "Música"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/multimedia-audio-player.svg
+    gtk: multimedia-audio-player
+    qt: multimedia-audio-player
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: multimedia-audio-player
+  app.image:
+    label: "Imagens"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/applications-graphics.svg
+    gtk: applications-graphics
+    qt: applications-graphics
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: applications-graphics
+  app.mail:
+    label: "E-mail"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/internet-mail.svg
+    gtk: internet-mail
+    qt: internet-mail
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: internet-mail
+  app.calculator:
+    label: "Calculadora"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/accessories-calculator.svg
+    gtk: accessories-calculator
+    qt: accessories-calculator
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: accessories-calculator
+  app.settings:
+    label: "Configurações"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/preferences-system.svg
+    gtk: preferences-system
+    qt: configure
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: preferences-system
+  app.wallpaper:
+    label: "Papel de parede"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/preferences-desktop-wallpaper.svg
+    gtk: preferences-desktop-wallpaper
+    qt: preferences-desktop-wallpaper
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: preferences-desktop-wallpaper
+  app.appearance.dark:
+    label: "Tema escuro"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/weather-clear-night-symbolic.svg
+    gtk: weather-clear-night-symbolic
+    qt: weather-clear-night
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: weather-clear-night-symbolic
+  app.generic:
+    label: "Aplicativo genérico"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/application-x-executable.svg
+    gtk: application-x-executable
+    qt: application-x-executable
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: application-x-executable
+  status.wifi.weak:
+    label: "Sinal fraco"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wireless-signal-weak-symbolic.svg
+    gtk: network-wireless-signal-weak-symbolic
+    qt: network-wireless-connected-25
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wireless-signal-weak-symbolic
+  status.wifi.ok:
+    label: "Sinal razoável"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wireless-signal-ok-symbolic.svg
+    gtk: network-wireless-signal-ok-symbolic
+    qt: network-wireless-connected-50
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wireless-signal-ok-symbolic
+  status.wifi.good:
+    label: "Sinal bom"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wireless-signal-good-symbolic.svg
+    gtk: network-wireless-signal-good-symbolic
+    qt: network-wireless-connected-75
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wireless-signal-good-symbolic
+  status.wifi.excellent:
+    label: "Sinal excelente"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wireless-signal-excellent-symbolic.svg
+    gtk: network-wireless-signal-excellent-symbolic
+    qt: network-wireless-connected-100-symbolic
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wireless-signal-excellent-symbolic
+  status.wifi.acquiring:
+    label: "Procurando rede"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wireless-acquiring-symbolic.svg
+    gtk: network-wireless-acquiring-symbolic
+    qt: network-wireless-acquiring
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wireless-acquiring-symbolic
+  status.wifi.hotspot:
+    label: "Ponto de acesso"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wireless-hotspot-symbolic.svg
+    gtk: network-wireless-hotspot-symbolic
+    qt: network-wireless-hotspot
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wireless-hotspot-symbolic
+  status.wifi.locked:
+    label: "Rede protegida"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wireless-encrypted-symbolic.svg
+    gtk: network-wireless-encrypted-symbolic
+    qt: network-wireless-secure
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wireless-encrypted-symbolic
+  status.network.connected:
+    label: "Rede conectada"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-wired-symbolic.svg
+    gtk: network-wired-symbolic
+    qt: network-connect
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-wired-symbolic
+  status.network.transmit:
+    label: "Enviando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-transmit-symbolic.svg
+    gtk: network-transmit-symbolic
+    qt: network-transmit
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-transmit-symbolic
+  status.network.receive:
+    label: "Recebendo"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-receive-symbolic.svg
+    gtk: network-receive-symbolic
+    qt: network-receive
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-receive-symbolic
+  status.vpn.off:
+    label: "VPN desligada"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-vpn-disconnected-symbolic.svg
+    gtk: network-vpn-disconnected-symbolic
+    qt: network-vpn-disconnected
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-vpn-disconnected-symbolic
+  status.vpn.connecting:
+    label: "VPN conectando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-vpn-acquiring-symbolic.svg
+    gtk: network-vpn-acquiring-symbolic
+    qt: network-vpn-acquiring
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-vpn-acquiring-symbolic
+  status.vpn.locked:
+    label: "VPN travada"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-vpn-symbolic.svg
+    gtk: network-vpn-symbolic
+    qt: network-vpn-lock
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-vpn-symbolic
+  status.vpn.unlocked:
+    label: "VPN destravada"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/network-vpn-symbolic.svg
+    gtk: network-vpn-symbolic
+    qt: network-vpn-unlock
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-vpn-symbolic
+  status.bluetooth.inactive:
+    label: "Bluetooth ocioso"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/bluetooth-symbolic.svg
+    gtk: bluetooth-symbolic
+    qt: network-bluetooth
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: bluetooth-symbolic
+  status.bluetooth.connected:
+    label: "Bluetooth conectado"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/bluetooth-active-symbolic.svg
+    gtk: bluetooth-active-symbolic
+    qt: network-bluetooth-activated
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: bluetooth-active-symbolic
+  status.audio.low:
+    label: "Volume baixo"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/audio-volume-low-symbolic.svg
+    gtk: audio-volume-low-symbolic
+    qt: audio-volume-low
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-volume-low-symbolic
+  status.audio.medium:
+    label: "Volume médio"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/audio-volume-medium-symbolic.svg
+    gtk: audio-volume-medium-symbolic
+    qt: audio-volume-medium
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-volume-medium-symbolic
+  device.audio.speaker:
+    label: "Caixa de som"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/audio-speakers-symbolic.svg
+    gtk: audio-speakers-symbolic
+    qt: audio-speakers
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-speakers-symbolic
+  device.audio.headphones:
+    label: "Fones de ouvido"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/audio-headphones-symbolic.svg
+    gtk: audio-headphones-symbolic
+    qt: audio-headphones
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-headphones-symbolic
+  device.audio.headset:
+    label: "Headset"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/audio-headset-symbolic.svg
+    gtk: audio-headset-symbolic
+    qt: audio-headset
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-headset-symbolic
+  device.audio.output:
+    label: "Saída de áudio"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/audio-card-symbolic.svg
+    gtk: audio-card-symbolic
+    qt: audio-card
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-card-symbolic
+  status.microphone.low:
+    label: "Sensibilidade baixa"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/microphone-sensitivity-low-symbolic.svg
+    gtk: microphone-sensitivity-low-symbolic
+    qt: microphone-sensitivity-low
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: microphone-sensitivity-low-symbolic
+  status.microphone.medium:
+    label: "Sensibilidade média"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/microphone-sensitivity-medium-symbolic.svg
+    gtk: microphone-sensitivity-medium-symbolic
+    qt: microphone-sensitivity-medium
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: microphone-sensitivity-medium-symbolic
+  device.microphone.input:
+    label: "Entrada de áudio"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/audio-input-microphone-symbolic.svg
+    gtk: audio-input-microphone-symbolic
+    qt: audio-input-microphone
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-input-microphone-symbolic
+  status.battery.missing:
+    label: "Sem bateria"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-missing-symbolic.svg
+    gtk: battery-missing-symbolic
+    qt: battery-missing
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-missing-symbolic
+  status.battery.empty:
+    label: "Bateria vazia"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-empty-symbolic.svg
+    gtk: battery-empty-symbolic
+    qt: battery-000
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-empty-symbolic
+  status.battery.caution:
+    label: "Bateria crítica"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-caution-symbolic.svg
+    gtk: battery-caution-symbolic
+    qt: battery-caution
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-caution-symbolic
+  status.battery.charged:
+    label: "Carregada"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-full-charged-symbolic.svg
+    gtk: battery-full-charged-symbolic
+    qt: battery-full-charged
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-full-charged-symbolic
+  status.power.ac:
+    label: "Na tomada"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/ac-adapter-symbolic.svg
+    gtk: ac-adapter-symbolic
+    qt: ac-adapter
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: ac-adapter-symbolic
+  profile.power.powersave:
+    label: "Economia"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/power-profile-power-saver-symbolic.svg
+    gtk: power-profile-power-saver-symbolic
+    qt: power-profile-power-saver
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: power-profile-power-saver-symbolic
+  profile.power.balanced:
+    label: "Equilibrado"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/power-profile-balanced-symbolic.svg
+    gtk: power-profile-balanced-symbolic
+    qt: power-profile-balanced
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: power-profile-balanced-symbolic
+  profile.power.performance:
+    label: "Desempenho"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/power-profile-performance-symbolic.svg
+    gtk: power-profile-performance-symbolic
+    qt: power-profile-performance
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: power-profile-performance-symbolic
+  status.brightness.display.low:
+    label: "Brilho baixo"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/display-brightness-low-symbolic.svg
+    gtk: display-brightness-low-symbolic
+    qt: video-display-brightness-low-symbolic
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: display-brightness-low-symbolic
+  status.brightness.keyboard.low:
+    label: "Teclado, brilho baixo"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/keyboard-brightness-low-symbolic.svg
+    gtk: keyboard-brightness-low-symbolic
+    qt: input-keyboard-brightness-low
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: keyboard-brightness-low-symbolic
+  status.brightness.keyboard.high:
+    label: "Teclado, brilho alto"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/keyboard-brightness-symbolic.svg
+    gtk: keyboard-brightness-symbolic
+    qt: input-keyboard-brightness
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: keyboard-brightness-symbolic
+  resource.disk:
+    label: "Disco"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/drive-harddisk-symbolic.svg
+    gtk: drive-harddisk-symbolic
+    qt: drive-harddisk
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: drive-harddisk-symbolic
+  resource.temperature:
+    label: "Temperatura"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/temperature-symbolic.svg
+    gtk: temperature-symbolic
+    qt: temperature
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: temperature-symbolic
+  notification.empty:
+    label: "Sem notificações"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/notifications-symbolic.svg
+    gtk: notifications-symbolic
+    qt: notifications
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: notifications-symbolic
+  notification.disabled:
+    label: "Notificações desativadas"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/notifications-disabled-symbolic.svg
+    gtk: notifications-disabled-symbolic
+    qt: notifications-disabled
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: notifications-disabled-symbolic
+  notification.critical:
+    label: "Notificação crítica"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/notification-symbolic.svg
+    gtk: notification-symbolic
+    qt: notifications-alert
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: notification-symbolic
+  session.suspend:
+    label: "Suspender"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/system-suspend-symbolic.svg
+    gtk: system-suspend-symbolic
+    qt: system-suspend
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: system-suspend-symbolic
+  session.hibernate:
+    label: "Hibernar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/system-hibernate-symbolic.svg
+    gtk: system-hibernate-symbolic
+    qt: system-hibernate
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: system-hibernate-symbolic
+  action.navigation.back:
+    label: "Voltar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/go-previous-symbolic.svg
+    gtk: go-previous-symbolic
+    qt: go-previous
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: true
+    fallback: go-previous-symbolic
+  action.navigation.forward:
+    label: "Avançar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/go-next-symbolic.svg
+    gtk: go-next-symbolic
+    qt: go-next
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: true
+    fallback: go-next-symbolic
+  action.navigation.up:
+    label: "Acima"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/go-up-symbolic.svg
+    gtk: go-up-symbolic
+    qt: go-up
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: go-up-symbolic
+  action.navigation.down:
+    label: "Abaixo"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/go-down-symbolic.svg
+    gtk: go-down-symbolic
+    qt: go-down
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: go-down-symbolic
+  action.navigation.home:
+    label: "Início"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/go-home-symbolic.svg
+    gtk: go-home-symbolic
+    qt: go-home
+    aliases: [house-symbolic]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: go-home-symbolic
+  action.navigation.refresh:
+    label: "Recarregar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-refresh-symbolic.svg
+    gtk: view-refresh-symbolic
+    qt: view-refresh
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-refresh-symbolic
+  action.navigation.stop:
+    label: "Parar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/process-stop-symbolic.svg
+    gtk: process-stop-symbolic
+    qt: process-stop
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: process-stop-symbolic
+  action.search.next:
+    label: "Próxima ocorrência"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/go-down-symbolic.svg
+    gtk: go-down-symbolic
+    qt: go-down
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: go-down-symbolic
+  action.search.previous:
+    label: "Ocorrência anterior"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/go-up-symbolic.svg
+    gtk: go-up-symbolic
+    qt: go-up
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: go-up-symbolic
+  action.search.clear:
+    label: "Limpar busca"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-clear-symbolic.svg
+    gtk: edit-clear-symbolic
+    qt: edit-clear
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-clear-symbolic
+  action.document.new:
+    label: "Novo"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/document-new-symbolic.svg
+    gtk: document-new-symbolic
+    qt: document-new
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: document-new-symbolic
+  action.document.open:
+    label: "Abrir"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/document-open-symbolic.svg
+    gtk: document-open-symbolic
+    qt: document-open
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: document-open-symbolic
+  action.document.save:
+    label: "Salvar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/document-save-symbolic.svg
+    gtk: document-save-symbolic
+    qt: document-save
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: document-save-symbolic
+  action.document.save-as:
+    label: "Salvar como"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/document-save-as-symbolic.svg
+    gtk: document-save-as-symbolic
+    qt: document-save-as
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: document-save-as-symbolic
+  action.document.export:
+    label: "Exportar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/document-export-symbolic.svg
+    gtk: document-export-symbolic
+    qt: document-export
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: document-export-symbolic
+  action.document.share:
+    label: "Compartilhar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/document-share-symbolic.svg
+    gtk: document-share-symbolic
+    qt: document-share
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: document-share-symbolic
+  action.document.send:
+    label: "Enviar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/document-send-symbolic.svg
+    gtk: document-send-symbolic
+    qt: document-send
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: document-send-symbolic
+  action.document.print:
+    label: "Imprimir"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/document-print-symbolic.svg
+    gtk: document-print-symbolic
+    qt: document-print
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: document-print-symbolic
+  action.document.properties:
+    label: "Propriedades"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/document-properties-symbolic.svg
+    gtk: document-properties-symbolic
+    qt: document-properties
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: document-properties-symbolic
+  action.edit.undo:
+    label: "Desfazer"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-undo-symbolic.svg
+    gtk: edit-undo-symbolic
+    qt: edit-undo
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: true
+    fallback: edit-undo-symbolic
+  action.edit.redo:
+    label: "Refazer"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-redo-symbolic.svg
+    gtk: edit-redo-symbolic
+    qt: edit-redo
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: true
+    fallback: edit-redo-symbolic
+  action.edit.cut:
+    label: "Recortar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-cut-symbolic.svg
+    gtk: edit-cut-symbolic
+    qt: edit-cut
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-cut-symbolic
+  action.edit.copy:
+    label: "Copiar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-copy-symbolic.svg
+    gtk: edit-copy-symbolic
+    qt: edit-copy
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-copy-symbolic
+  action.edit.paste:
+    label: "Colar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-paste-symbolic.svg
+    gtk: edit-paste-symbolic
+    qt: edit-paste
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-paste-symbolic
+  action.edit.duplicate:
+    label: "Duplicar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-duplicate-symbolic.svg
+    gtk: edit-duplicate-symbolic
+    qt: edit-duplicate
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-duplicate-symbolic
+  action.edit.rename:
+    label: "Renomear"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-rename-symbolic.svg
+    gtk: edit-rename-symbolic
+    qt: edit-rename
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-rename-symbolic
+  action.edit.delete:
+    label: "Excluir"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-delete-symbolic.svg
+    gtk: edit-delete-symbolic
+    qt: edit-delete
+    aliases: [user-trash-symbolic]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-delete-symbolic
+  action.edit.clear:
+    label: "Limpar tudo"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-clear-all-symbolic.svg
+    gtk: edit-clear-all-symbolic
+    qt: edit-clear-all
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-clear-all-symbolic
+  action.edit.select-all:
+    label: "Selecionar tudo"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-select-all-symbolic.svg
+    gtk: edit-select-all-symbolic
+    qt: edit-select-all
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-select-all-symbolic
+  view.grid:
+    label: "Grade"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-grid-symbolic.svg
+    gtk: view-grid-symbolic
+    qt: view-list-icons
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-grid-symbolic
+  view.list:
+    label: "Lista"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-list-symbolic.svg
+    gtk: view-list-symbolic
+    qt: view-list-text
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-list-symbolic
+  view.details:
+    label: "Detalhes"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-list-details-symbolic.svg
+    gtk: view-list-details-symbolic
+    qt: view-list-details
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-list-details-symbolic
+  view.tree:
+    label: "Árvore"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-list-tree-symbolic.svg
+    gtk: view-list-tree-symbolic
+    qt: view-list-tree
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-list-tree-symbolic
+  view.preview:
+    label: "Pré-visualizar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-preview-symbolic.svg
+    gtk: view-preview-symbolic
+    qt: view-preview
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-preview-symbolic
+  view.sort:
+    label: "Ordenar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-sort-descending-symbolic.svg
+    gtk: view-sort-descending-symbolic
+    qt: view-sort
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-sort-descending-symbolic
+  view.filter:
+    label: "Filtrar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-filter-symbolic.svg
+    gtk: view-filter-symbolic
+    qt: view-filter
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-filter-symbolic
+  view.sidebar:
+    label: "Barra lateral"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-sidebar-symbolic.svg
+    gtk: view-sidebar-symbolic
+    qt: view-left-close
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-sidebar-symbolic
+  view.split:
+    label: "Dividir"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-split-left-right-symbolic.svg
+    gtk: view-split-left-right-symbolic
+    qt: view-split-left-right
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-split-left-right-symbolic
+  view.fullscreen:
+    label: "Tela cheia"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-fullscreen-symbolic.svg
+    gtk: view-fullscreen-symbolic
+    qt: view-fullscreen
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-fullscreen-symbolic
+  view.compact:
+    label: "Compacto"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-list-compact-symbolic.svg
+    gtk: view-list-compact-symbolic
+    qt: view-list-compact
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-list-compact-symbolic
+  action.zoom.in:
+    label: "Aproximar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/zoom-in-symbolic.svg
+    gtk: zoom-in-symbolic
+    qt: zoom-in
+    aliases: [zoom-plus-symbolic]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: zoom-in-symbolic
+  action.zoom.out:
+    label: "Afastar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/zoom-out-symbolic.svg
+    gtk: zoom-out-symbolic
+    qt: zoom-out
+    aliases: [zoom-minus-symbolic]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: zoom-out-symbolic
+  action.zoom.original:
+    label: "Tamanho original"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/zoom-original-symbolic.svg
+    gtk: zoom-original-symbolic
+    qt: zoom-original
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: zoom-original-symbolic
+  action.zoom.fit:
+    label: "Ajustar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/zoom-fit-best-symbolic.svg
+    gtk: zoom-fit-best-symbolic
+    qt: zoom-fit-best
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: zoom-fit-best-symbolic
+  action.image.crop:
+    label: "Recortar imagem"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/crop-symbolic.svg
+    gtk: crop-symbolic
+    qt: transform-crop
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: crop-symbolic
+  action.image.rotate-left:
+    label: "Girar à esquerda"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/object-rotate-left-symbolic.svg
+    gtk: object-rotate-left-symbolic
+    qt: object-rotate-left
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: object-rotate-left-symbolic
+  action.image.rotate-right:
+    label: "Girar à direita"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/object-rotate-right-symbolic.svg
+    gtk: object-rotate-right-symbolic
+    qt: object-rotate-right
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: object-rotate-right-symbolic
+  action.image.flip-horizontal:
+    label: "Espelhar horizontal"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/object-flip-horizontal-symbolic.svg
+    gtk: object-flip-horizontal-symbolic
+    qt: object-flip-horizontal
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: object-flip-horizontal-symbolic
+  action.image.flip-vertical:
+    label: "Espelhar vertical"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/object-flip-vertical-symbolic.svg
+    gtk: object-flip-vertical-symbolic
+    qt: object-flip-vertical
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: object-flip-vertical-symbolic
+  action.image.color-picker:
+    label: "Conta-gotas"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/color-select-symbolic.svg
+    gtk: color-select-symbolic
+    qt: color-picker
+    aliases: [color-symbolic]
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: color-select-symbolic
+  action.image.fill:
+    label: "Preenchimento"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/format-fill-color-symbolic.svg
+    gtk: format-fill-color-symbolic
+    qt: fill-color
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: format-fill-color-symbolic
+  action.image.gradient:
+    label: "Gradiente"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/color-gradient-symbolic.svg
+    gtk: color-gradient-symbolic
+    qt: gradient
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: color-gradient-symbolic
+  action.image.transparent:
+    label: "Transparência"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/checkerboard-symbolic.svg
+    gtk: checkerboard-symbolic
+    qt: transparency
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: checkerboard-symbolic
+  window.minimize:
+    label: "Minimizar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/window-minimize-symbolic.svg
+    gtk: window-minimize-symbolic
+    qt: window-minimize
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: window-minimize-symbolic
+  window.maximize:
+    label: "Maximizar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/window-maximize-symbolic.svg
+    gtk: window-maximize-symbolic
+    qt: window-maximize
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: window-maximize-symbolic
+  window.restore:
+    label: "Restaurar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/window-restore-symbolic.svg
+    gtk: window-restore-symbolic
+    qt: window-restore
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: window-restore-symbolic
+  window.fullscreen:
+    label: "Janela em tela cheia"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/view-fullscreen-symbolic.svg
+    gtk: view-fullscreen-symbolic
+    qt: view-fullscreen
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: view-fullscreen-symbolic
+  tab.new:
+    label: "Nova aba"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/tab-new-symbolic.svg
+    gtk: tab-new-symbolic
+    qt: tab-new
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: tab-new-symbolic
+  tab.close:
+    label: "Fechar aba"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/tab-close-symbolic.svg
+    gtk: tab-close-symbolic
+    qt: tab-close
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: tab-close-symbolic
+  dialog.question:
+    label: "Pergunta"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/dialog-question-symbolic.svg
+    gtk: dialog-question-symbolic
+    qt: dialog-question
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: dialog-question-symbolic
+  dialog.success:
+    label: "Sucesso"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/emblem-ok-symbolic.svg
+    gtk: emblem-ok-symbolic
+    qt: dialog-ok-apply
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: emblem-ok-symbolic
+  tool.pointer:
+    label: "Ponteiro"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/pointer-primary-click-symbolic.svg
+    gtk: pointer-primary-click-symbolic
+    qt: edit-select
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: pointer-primary-click-symbolic
+  tool.draw:
+    label: "Desenhar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/edit-symbolic.svg
+    gtk: edit-symbolic
+    qt: draw-freehand
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: edit-symbolic
+  tool.text:
+    label: "Texto"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/text-insert2-symbolic.svg
+    gtk: text-insert2-symbolic
+    qt: insert-text
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: text-insert2-symbolic
+  tool.line:
+    label: "Linha"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/draw-line-symbolic.svg
+    gtk: draw-line-symbolic
+    qt: draw-line
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: draw-line-symbolic
+  tool.arrow:
+    label: "Seta"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/arrow1-top-right-symbolic.svg
+    gtk: arrow1-top-right-symbolic
+    qt: draw-arrow
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: arrow1-top-right-symbolic
+  tool.rectangle:
+    label: "Retângulo"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/box-small-outline-symbolic.svg
+    gtk: box-small-outline-symbolic
+    qt: draw-rectangle
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: box-small-outline-symbolic
+  tool.ellipse:
+    label: "Elipse"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/circle-outline-thick-symbolic.svg
+    gtk: circle-outline-thick-symbolic
+    qt: draw-ellipse
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: circle-outline-thick-symbolic
+  tool.marker:
+    label: "Marcador"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/marker-symbolic.svg
+    gtk: marker-symbolic
+    qt: draw-highlight
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: marker-symbolic
+  tool.censor:
+    label: "Censurar"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/checkerboard-big-symbolic.svg
+    gtk: checkerboard-big-symbolic
+    qt: transform-move
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: checkerboard-big-symbolic
+  tool.counter:
+    label: "Contador"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/one-circle-symbolic.svg
+    gtk: one-circle-symbolic
+    qt: draw-number
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: one-circle-symbolic
+  action.external-link:
+    label: "Link externo"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/adw-external-link-symbolic.svg
+    gtk: adw-external-link-symbolic
+    qt: link
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: adw-external-link-symbolic
+  action.image.crop-reset:
+    label: "Redefinir recorte"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/crop-reset-symbolic.svg
+    gtk: crop-reset-symbolic
+    qt: transform-crop-reset
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: crop-reset-symbolic
+  action.image.aspect-ratio:
+    label: "Proporção"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/aspect-ratio-symbolic.svg
+    gtk: aspect-ratio-symbolic
+    qt: transform-scale
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: aspect-ratio-symbolic
+  action.image.aspect.free:
+    label: "Proporção livre"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/aspect-ratio-free-symbolic.svg
+    gtk: aspect-ratio-free-symbolic
+    qt: transform-scale
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: aspect-ratio-free-symbolic
+  action.image.aspect.square:
+    label: "1:1"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/aspect-ratio-square-symbolic.svg
+    gtk: aspect-ratio-square-symbolic
+    qt: transform-scale
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: aspect-ratio-square-symbolic
+  action.image.aspect.4-3:
+    label: "4:3"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/aspect-ratio-4to3-symbolic.svg
+    gtk: aspect-ratio-4to3-symbolic
+    qt: transform-scale
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: aspect-ratio-4to3-symbolic
+  action.image.aspect.3-2:
+    label: "3:2"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/aspect-ratio-3to2-symbolic.svg
+    gtk: aspect-ratio-3to2-symbolic
+    qt: transform-scale
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: aspect-ratio-3to2-symbolic
+  action.image.aspect.5-4:
+    label: "5:4"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/aspect-ratio-5to4-symbolic.svg
+    gtk: aspect-ratio-5to4-symbolic
+    qt: transform-scale
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: aspect-ratio-5to4-symbolic
+  action.image.aspect.16-9:
+    label: "16:9"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/aspect-ratio-16to9-symbolic.svg
+    gtk: aspect-ratio-16to9-symbolic
+    qt: transform-scale
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: aspect-ratio-16to9-symbolic
+  place.folder.new:
+    label: "Nova pasta"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/folder-new-symbolic.svg
+    gtk: folder-new-symbolic
+    qt: folder-new
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: folder-new-symbolic
+  action.application-menu:
+    label: "Menu do aplicativo"
+    category: actions
+    rendering: symbolic
+    source: Fuleco/scalable/actions/open-menu-symbolic.svg
+    gtk: open-menu-symbolic
+    qt: application-menu
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: open-menu-symbolic
+  app.engineering:
+    label: "Engenharia"
+    category: apps
+    rendering: symbolic
+    source: Fuleco/scalable/apps/applications-engineering-symbolic.svg
+    gtk: applications-engineering-symbolic
+    qt: applications-engineering
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: applications-engineering-symbolic
+  place.folder:
+    label: "Pasta"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/folder-symbolic.svg
+    gtk: folder-symbolic
+    qt: folder
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: folder-symbolic
+  place.folder.open:
+    label: "Pasta aberta"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/folder-open-symbolic.svg
+    gtk: folder-open-symbolic
+    qt: folder-open
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: folder-open-symbolic
+  place.home:
+    label: "Pasta pessoal"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/user-home-symbolic.svg
+    gtk: user-home-symbolic
+    qt: user-home
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: user-home-symbolic
+  place.desktop:
+    label: "Área de trabalho"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/user-desktop-symbolic.svg
+    gtk: user-desktop-symbolic
+    qt: user-desktop
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: user-desktop-symbolic
+  place.documents:
+    label: "Documentos"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/folder-documents-symbolic.svg
+    gtk: folder-documents-symbolic
+    qt: folder-documents
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: folder-documents-symbolic
+  place.downloads:
+    label: "Downloads"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/folder-download-symbolic.svg
+    gtk: folder-download-symbolic
+    qt: folder-download
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: folder-download-symbolic
+  place.pictures:
+    label: "Imagens"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/folder-pictures-symbolic.svg
+    gtk: folder-pictures-symbolic
+    qt: folder-pictures
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: folder-pictures-symbolic
+  place.music:
+    label: "Música"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/folder-music-symbolic.svg
+    gtk: folder-music-symbolic
+    qt: folder-music
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: folder-music-symbolic
+  place.videos:
+    label: "Vídeos"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/folder-videos-symbolic.svg
+    gtk: folder-videos-symbolic
+    qt: folder-videos
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: folder-videos-symbolic
+  place.public:
+    label: "Público"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/folder-publicshare-symbolic.svg
+    gtk: folder-publicshare-symbolic
+    qt: folder-public
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: folder-publicshare-symbolic
+  place.templates:
+    label: "Modelos"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/folder-templates-symbolic.svg
+    gtk: folder-templates-symbolic
+    qt: folder-templates
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: folder-templates-symbolic
+  place.recent:
+    label: "Recentes"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/document-open-recent-symbolic.svg
+    gtk: document-open-recent-symbolic
+    qt: document-open-recent
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: document-open-recent-symbolic
+  place.network:
+    label: "Rede"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/network-server-symbolic.svg
+    gtk: network-server-symbolic
+    qt: network-workgroup
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: network-server-symbolic
+  place.trash:
+    label: "Lixeira"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/user-trash-symbolic.svg
+    gtk: user-trash-symbolic
+    qt: user-trash
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: user-trash-symbolic
+  place.trash.full:
+    label: "Lixeira cheia"
+    category: places
+    rendering: symbolic
+    source: Fuleco/scalable/places/user-trash-full-symbolic.svg
+    gtk: user-trash-full-symbolic
+    qt: user-trash-full
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: user-trash-full-symbolic
+  device.disk:
+    label: "Disco"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/drive-harddisk-symbolic.svg
+    gtk: drive-harddisk-symbolic
+    qt: drive-harddisk
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: drive-harddisk-symbolic
+  device.disk.system:
+    label: "Disco do sistema"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/drive-harddisk-system-symbolic.svg
+    gtk: drive-harddisk-system-symbolic
+    qt: drive-harddisk-root
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: drive-harddisk-system-symbolic
+  device.disk.external:
+    label: "Disco externo"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/drive-harddisk-usb-symbolic.svg
+    gtk: drive-harddisk-usb-symbolic
+    qt: drive-removable-media-usb
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: drive-harddisk-usb-symbolic
+  device.usb:
+    label: "Dispositivo USB"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/drive-removable-media-usb-symbolic.svg
+    gtk: drive-removable-media-usb-symbolic
+    qt: drive-removable-media-usb
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: drive-removable-media-usb-symbolic
+  device.optical:
+    label: "Mídia óptica"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/media-optical-symbolic.svg
+    gtk: media-optical-symbolic
+    qt: media-optical
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: media-optical-symbolic
+  device.phone:
+    label: "Telefone"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/phone-symbolic.svg
+    gtk: phone-symbolic
+    qt: smartphone
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: phone-symbolic
+  device.camera:
+    label: "Câmera"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/camera-photo-symbolic.svg
+    gtk: camera-photo-symbolic
+    qt: camera-photo
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: camera-photo-symbolic
+  device.removable:
+    label: "Mídia removível"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/media-removable-symbolic.svg
+    gtk: media-removable-symbolic
+    qt: media-flash
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: media-removable-symbolic
+  device.mount:
+    label: "Montar"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/drive-harddisk-symbolic.svg
+    gtk: drive-harddisk-symbolic
+    qt: media-mount
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: drive-harddisk-symbolic
+  device.unmount:
+    label: "Desmontar"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/media-eject-symbolic.svg
+    gtk: media-eject-symbolic
+    qt: media-unmount
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: media-eject-symbolic
+  device.eject:
+    label: "Ejetar"
+    category: devices
+    rendering: symbolic
+    source: Fuleco/scalable/devices/media-eject-symbolic.svg
+    gtk: media-eject-symbolic
+    qt: media-eject
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: media-eject-symbolic
+  mime.generic:
+    label: "Arquivo"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/text-x-generic-symbolic.svg
+    gtk: text-x-generic-symbolic
+    qt: application-octet-stream
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: text-x-generic-symbolic
+  mime.text:
+    label: "Texto"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/text-x-generic-symbolic.svg
+    gtk: text-x-generic-symbolic
+    qt: text-plain
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: text-x-generic-symbolic
+  mime.code:
+    label: "Código"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/text-x-script-symbolic.svg
+    gtk: text-x-script-symbolic
+    qt: text-x-script
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: text-x-script-symbolic
+  mime.image:
+    label: "Imagem"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/image-x-generic-symbolic.svg
+    gtk: image-x-generic-symbolic
+    qt: image-x-generic
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: image-x-generic-symbolic
+  mime.audio:
+    label: "Áudio"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/audio-x-generic-symbolic.svg
+    gtk: audio-x-generic-symbolic
+    qt: audio-x-generic
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: audio-x-generic-symbolic
+  mime.video:
+    label: "Vídeo"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/video-x-generic-symbolic.svg
+    gtk: video-x-generic-symbolic
+    qt: video-x-generic
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: video-x-generic-symbolic
+  mime.archive:
+    label: "Arquivo compactado"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/package-x-generic-symbolic.svg
+    gtk: package-x-generic-symbolic
+    qt: application-zip
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: package-x-generic-symbolic
+  mime.pdf:
+    label: "PDF"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/application-pdf-symbolic.svg
+    gtk: application-pdf-symbolic
+    qt: application-pdf
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: application-pdf-symbolic
+  mime.document:
+    label: "Documento"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/x-office-document-symbolic.svg
+    gtk: x-office-document-symbolic
+    qt: x-office-document
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: x-office-document-symbolic
+  mime.spreadsheet:
+    label: "Planilha"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/x-office-spreadsheet-symbolic.svg
+    gtk: x-office-spreadsheet-symbolic
+    qt: x-office-spreadsheet
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: x-office-spreadsheet-symbolic
+  mime.presentation:
+    label: "Apresentação"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/x-office-presentation-symbolic.svg
+    gtk: x-office-presentation-symbolic
+    qt: x-office-presentation
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: x-office-presentation-symbolic
+  mime.executable:
+    label: "Executável"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/application-x-executable-symbolic.svg
+    gtk: application-x-executable-symbolic
+    qt: application-x-executable
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: application-x-executable-symbolic
+  mime.font:
+    label: "Fonte"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/font-x-generic-symbolic.svg
+    gtk: font-x-generic-symbolic
+    qt: font-x-generic
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: font-x-generic-symbolic
+  mime.link:
+    label: "Atalho"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/emblem-symbolic-link.svg
+    gtk: emblem-symbolic-link
+    qt: emblem-symbolic-link
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: emblem-symbolic-link
+  mime.unknown:
+    label: "Tipo desconhecido"
+    category: mimetypes
+    rendering: symbolic
+    source: Fuleco/scalable/mimetypes/unknown-symbolic.svg
+    gtk: unknown-symbolic
+    qt: unknown
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: unknown-symbolic
+  status.battery.0:
+    label: "0%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-0-symbolic.svg
+    gtk: battery-level-0-symbolic
+    qt: battery-000
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-0-symbolic
+  status.battery.0.charging:
+    label: "0% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-0-charging-symbolic.svg
+    gtk: battery-level-0-charging-symbolic
+    qt: battery-charging-000
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-0-charging-symbolic
+  status.battery.10:
+    label: "10%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-10-symbolic.svg
+    gtk: battery-level-10-symbolic
+    qt: battery-010
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-10-symbolic
+  status.battery.10.charging:
+    label: "10% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-10-charging-symbolic.svg
+    gtk: battery-level-10-charging-symbolic
+    qt: battery-charging-010
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-10-charging-symbolic
+  status.battery.20:
+    label: "20%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-20-symbolic.svg
+    gtk: battery-level-20-symbolic
+    qt: battery-020
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-20-symbolic
+  status.battery.20.charging:
+    label: "20% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-20-charging-symbolic.svg
+    gtk: battery-level-20-charging-symbolic
+    qt: battery-charging-020
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-20-charging-symbolic
+  status.battery.30:
+    label: "30%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-30-symbolic.svg
+    gtk: battery-level-30-symbolic
+    qt: battery-030
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-30-symbolic
+  status.battery.30.charging:
+    label: "30% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-30-charging-symbolic.svg
+    gtk: battery-level-30-charging-symbolic
+    qt: battery-charging-030
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-30-charging-symbolic
+  status.battery.40:
+    label: "40%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-40-symbolic.svg
+    gtk: battery-level-40-symbolic
+    qt: battery-040
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-40-symbolic
+  status.battery.40.charging:
+    label: "40% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-40-charging-symbolic.svg
+    gtk: battery-level-40-charging-symbolic
+    qt: battery-charging-040
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-40-charging-symbolic
+  status.battery.50:
+    label: "50%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-50-symbolic.svg
+    gtk: battery-level-50-symbolic
+    qt: battery-050
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-50-symbolic
+  status.battery.50.charging:
+    label: "50% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-50-charging-symbolic.svg
+    gtk: battery-level-50-charging-symbolic
+    qt: battery-charging-050
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-50-charging-symbolic
+  status.battery.60:
+    label: "60%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-60-symbolic.svg
+    gtk: battery-level-60-symbolic
+    qt: battery-060
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-60-symbolic
+  status.battery.60.charging:
+    label: "60% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-60-charging-symbolic.svg
+    gtk: battery-level-60-charging-symbolic
+    qt: battery-charging-060
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-60-charging-symbolic
+  status.battery.70:
+    label: "70%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-70-symbolic.svg
+    gtk: battery-level-70-symbolic
+    qt: battery-070
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-70-symbolic
+  status.battery.70.charging:
+    label: "70% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-70-charging-symbolic.svg
+    gtk: battery-level-70-charging-symbolic
+    qt: battery-charging-070
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-70-charging-symbolic
+  status.battery.80:
+    label: "80%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-80-symbolic.svg
+    gtk: battery-level-80-symbolic
+    qt: battery-080
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-80-symbolic
+  status.battery.80.charging:
+    label: "80% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-80-charging-symbolic.svg
+    gtk: battery-level-80-charging-symbolic
+    qt: battery-charging-080
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-80-charging-symbolic
+  status.battery.90:
+    label: "90%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-90-symbolic.svg
+    gtk: battery-level-90-symbolic
+    qt: battery-090
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-90-symbolic
+  status.battery.90.charging:
+    label: "90% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-90-charging-symbolic.svg
+    gtk: battery-level-90-charging-symbolic
+    qt: battery-charging-090
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-90-charging-symbolic
+  status.battery.100:
+    label: "100%"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-100-symbolic.svg
+    gtk: battery-level-100-symbolic
+    qt: battery-100
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-100-symbolic
+  status.battery.100.charging:
+    label: "100% carregando"
+    category: status
+    rendering: symbolic
+    source: Fuleco/scalable/status/battery-level-100-charging-symbolic.svg
+    gtk: battery-level-100-charging-symbolic
+    qt: battery-charging-100
+    sizes: [16, 22, 24, 32, 48, 64, scalable]
+    rtl: false
+    fallback: battery-level-100-charging-symbolic

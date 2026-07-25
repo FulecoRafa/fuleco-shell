@@ -1,0 +1,120 @@
+/* Fuleco Shell Qt widget overrides. Colors mirror Appearance.qml. */
+QWidget {
+    background-color: #000000;
+    color: #f1f1e3;
+    selection-background-color: #caf03a;
+    selection-color: #07070a;
+}
+
+QWidget:disabled { color: #6b6b5c; }
+
+QMainWindow, QDialog { background-color: #000000; }
+
+QAbstractItemView, QAbstractScrollArea, QGraphicsView,
+QTreeView, QListView, QTableView,
+QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QComboBox {
+    background-color: #0a0a07;
+    color: #f1f1e3;
+    border: 1px solid #3a3a32;
+    border-radius: 0;
+    padding: 5px;
+}
+
+/* Dolphin renders its file canvas through a QGraphicsView viewport rather
+   than a QAbstractItemView, so it needs an explicit opaque background. */
+QAbstractScrollArea QWidget#qt_scrollarea_viewport,
+QGraphicsView QWidget#qt_scrollarea_viewport {
+    background-color: #0a0a07;
+    color: #f1f1e3;
+}
+
+QAbstractItemView::item { padding: 5px; }
+QAbstractItemView::item:hover { background-color: #14140e; }
+QAbstractItemView::item:selected {
+    background-color: #caf03a;
+    color: #07070a;
+}
+QAbstractItemView::item:focus { border: 1px solid #caf03a; }
+
+QMenuBar, QMenu, QToolBar, QStatusBar, QDockWidget::title,
+QHeaderView::section, QTabBar::tab {
+    background-color: #0a0a07;
+    color: #f1f1e3;
+    border: 0;
+}
+
+QMenu { border: 1px solid #3a3a32; padding: 4px; }
+QMenu::item { padding: 6px 24px 6px 10px; }
+QMenu::item:selected, QMenuBar::item:selected {
+    background-color: #caf03a;
+    color: #07070a;
+}
+
+QToolBar { spacing: 5px; padding: 4px; border-bottom: 1px solid #3a3a32; }
+QToolButton, QPushButton {
+    background-color: #0a0a07;
+    color: #f1f1e3;
+    border: 1px solid #3a3a32;
+    border-radius: 0;
+    padding: 5px 9px;
+}
+QToolButton:hover, QPushButton:hover { border-color: #caf03a; color: #caf03a; }
+QToolButton:pressed, QPushButton:pressed, QPushButton:checked {
+    background-color: #caf03a;
+    color: #07070a;
+}
+QPushButton:disabled, QToolButton:disabled {
+    background-color: #07070a;
+    color: #6b6b5c;
+    border-color: #14140e;
+}
+
+QTabBar::tab { padding: 7px 12px; border-right: 1px solid #3a3a32; }
+QTabBar::tab:selected { color: #caf03a; border-bottom: 2px solid #caf03a; }
+QTabBar::tab:hover:!selected { color: #f1f1e3; background-color: #14140e; }
+
+QCheckBox, QRadioButton { spacing: 7px; }
+QCheckBox::indicator, QRadioButton::indicator {
+    width: 15px;
+    height: 15px;
+    background: #0a0a07;
+    border: 1px solid #3a3a32;
+}
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+    background: #caf03a;
+    border: 3px solid #07070a;
+}
+
+QComboBox::drop-down { width: 24px; border-left: 1px solid #3a3a32; }
+QComboBox QAbstractItemView { selection-background-color: #caf03a; selection-color: #07070a; }
+
+QSlider::groove:horizontal, QProgressBar {
+    height: 7px;
+    background: #14140e;
+    border: 1px solid #3a3a32;
+}
+QSlider::handle:horizontal {
+    width: 14px;
+    margin: -5px 0;
+    background: #caf03a;
+    border: 1px solid #07070a;
+}
+QSlider::sub-page:horizontal { background: #caf03a; }
+
+QGroupBox { margin-top: 14px; padding-top: 8px; border: 1px solid #3a3a32; }
+QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 5px; color: #caf03a; background: #000000; }
+QDockWidget { titlebar-close-icon: none; titlebar-normal-icon: none; }
+QCalendarWidget QToolButton { color: #caf03a; }
+QCalendarWidget QAbstractItemView:enabled { selection-background-color: #caf03a; selection-color: #07070a; }
+
+QScrollBar { background: #000000; border: 0; margin: 0; }
+QScrollBar:vertical { width: 8px; }
+QScrollBar:horizontal { height: 8px; }
+QScrollBar::handle { background: #3a3a32; min-height: 24px; min-width: 24px; }
+QScrollBar::handle:hover { background: #6b6b5c; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+
+QSplitter::handle { background-color: #3a3a32; }
+QProgressBar { border: 1px solid #3a3a32; text-align: center; }
+QProgressBar::chunk { background-color: #caf03a; }
+QToolTip { background-color: #14140e; color: #f1f1e3; border: 1px solid #caf03a; }

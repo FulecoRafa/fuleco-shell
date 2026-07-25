@@ -1,27 +1,310 @@
-/* fuleco-shell GTK3 theme overrides — Marathon Shell palette
-   Place this at ~/.config/gtk-3.0/gtk.css (symlinked by install.nu) */
-
+/* Fuleco Shell GTK3/GTK4 theme layer — Marathon palette and geometry. */
 @define-color accent_color #caf03a;
+@define-color accent_bg_color #caf03a;
+@define-color accent_fg_color #07070a;
 @define-color window_bg_color #000000;
 @define-color window_fg_color #f1f1e3;
-@define-color view_bg_color #0a0a0a;
+@define-color view_bg_color #0a0a07;
 @define-color view_fg_color #f1f1e3;
-@define-color headerbar_bg_color #0a0a0a;
+@define-color headerbar_bg_color #000000;
 @define-color headerbar_fg_color #f1f1e3;
-@define-color sidebar_bg_color #0a0a0a;
-@define-color card_bg_color #111111;
-@define-color popover_bg_color #111111;
+@define-color headerbar_border_color #3a3a32;
+@define-color sidebar_bg_color #0a0a07;
+@define-color sidebar_fg_color #c6c6b5;
+@define-color card_bg_color #14140e;
+@define-color card_fg_color #f1f1e3;
+@define-color popover_bg_color #0a0a07;
+@define-color popover_fg_color #f1f1e3;
+@define-color osd_bg_color #0a0a07;
+@define-color osd_fg_color #f1f1e3;
+@define-color dim_label_color #6b6b5c;
+@define-color destructive_color #c04545;
+@define-color destructive_bg_color #c04545;
+@define-color destructive_fg_color #f1f1e3;
+@define-color success_color #a8c82e;
+@define-color warning_color #f1f1e3;
+@define-color error_color #c04545;
+@define-color borders #24241f;
 
-/* Rounded windows */
-window, .window {
-    border-radius: 8px;
+:root {
+    /* Used by canvas applications such as Gradia for floating tool groups. */
+    --osd-background-color: rgba(10, 10, 7, 0.94);
 }
 
-/* Scrollbars */
-scrollbar slider {
-    background-color: #252525;
-    border-radius: 4px;
-    min-width: 6px;
+* {
+    border-radius: 0;
+    outline: none;
+    -gtk-icon-shadow: none;
+}
+
+button:focus, entry:focus, spinbutton:focus, searchentry:focus,
+passwordentry:focus, switch:focus, check:focus, radio:focus, scale:focus {
+    outline-color: alpha(@accent_color, 0.85);
+    outline-style: solid;
+    outline-width: 1px;
+    outline-offset: -2px;
+}
+
+/* Gradia and other color pickers provide background-color dynamically at
+   application priority. Remove the theme image without replacing that color. */
+button.color-button {
+    background-image: none;
+    border: 1px solid #3a3a32;
+    box-shadow: none;
+}
+
+window, dialog, messagedialog, .background {
+    background-color: @window_bg_color;
+    color: @window_fg_color;
+}
+
+headerbar, .titlebar {
+    min-height: 38px;
+    padding: 3px 8px;
+    background: @headerbar_bg_color;
+    color: @headerbar_fg_color;
+    border: 0;
+    border-bottom: 1px solid @headerbar_border_color;
+    box-shadow: none;
+}
+
+headerbar title, headerbar .title { font-weight: 600; letter-spacing: 1px; }
+
+button:not(.color-button), modelbutton, menubutton, .button {
+    min-height: 28px;
+    min-width: 28px;
+    padding: 4px 9px;
+    color: @window_fg_color;
+    background: #0a0a07;
+    border: 1px solid transparent;
+    box-shadow: none;
+    text-shadow: none;
+}
+button:not(.color-button):hover, modelbutton:hover, menubutton:hover, .button:hover {
+    color: @accent_color;
+    border-color: @accent_color;
+    background: #14140e;
+}
+button.flat, .flat button, headerbar button, .titlebar button {
+    background: transparent;
+    border-color: transparent;
+}
+button.flat:hover, .flat button:hover, headerbar button:hover, .titlebar button:hover {
+    color: @accent_color;
+    background: #14140e;
+    border-color: #3a3a32;
+}
+headerbar windowcontrols button, .titlebar windowcontrols button,
+headerbar button.close, .titlebar button.close {
+    color: @window_fg_color;
+    background: transparent;
+    border-color: transparent;
+}
+headerbar windowcontrols button:hover, .titlebar windowcontrols button:hover,
+headerbar button.close:hover, .titlebar button.close:hover {
+    color: @accent_color;
+    background: #14140e;
+    border-color: #3a3a32;
+}
+button:not(.color-button):active, button:not(.color-button):checked,
+modelbutton:active, modelbutton:checked,
+menubutton:active, menubutton:checked, .suggested-action {
+    color: @accent_fg_color;
+    background: @accent_bg_color;
+    border-color: @accent_color;
+}
+button.destructive-action, .destructive-action {
+    color: @destructive_fg_color;
+    background: @destructive_bg_color;
+    border-color: @destructive_color;
+}
+button:not(.color-button):disabled, entry:disabled, textview:disabled, spinbutton:disabled {
+    color: #6b6b5c;
+    background: #07070a;
+    border-color: #14140e;
+    box-shadow: none;
+    opacity: 1;
+}
+
+/* Libadwaita uses light translucent OSD controls over image canvases. Keep
+   those controls in the same neutral surface hierarchy as regular buttons. */
+.osd {
+    color: @osd_fg_color;
+    background-color: alpha(@osd_bg_color, 0.94);
+    box-shadow: none;
+}
+button.osd, .osd button {
+    color: @osd_fg_color;
+    background: #0a0a07;
+    border: 1px solid #3a3a32;
+    box-shadow: none;
+}
+button.osd:hover, .osd button:hover {
+    color: @accent_color;
+    background: #14140e;
+    border-color: #6b6b5c;
+}
+button.osd:active, button.osd:checked,
+.osd button:active, .osd button:checked {
+    color: @accent_fg_color;
+    background: @accent_bg_color;
+    border-color: @accent_color;
+}
+button.osd:disabled, .osd button:disabled {
+    color: #6b6b5c;
+    background: #07070a;
+    border-color: #14140e;
+    box-shadow: none;
+    opacity: 1;
+}
+
+.osd-box {
+    color: @osd_fg_color;
+    background-color: alpha(@osd_bg_color, 0.94);
+    border: 0;
+    border-radius: 0;
+    padding: 4px;
+    box-shadow: none;
+}
+.osd-box button.flat {
+    color: @osd_fg_color;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+.osd-box button.flat:hover {
+    color: @accent_color;
+    background: #14140e;
+    border-color: #3a3a32;
+}
+.osd-box button.flat:active, .osd-box button.flat:checked {
+    color: @accent_fg_color;
+    background: @accent_bg_color;
+    border-color: @accent_color;
+}
+.osd-box button.flat:disabled {
+    color: #6b6b5c;
+    background: transparent;
+    border-color: transparent;
+    opacity: 1;
+}
+.header-osd windowcontrols button image {
+    color: @window_fg_color;
+    background-color: alpha(@osd_bg_color, 0.94);
+    background-image: none;
+}
+
+/* Secondary export actions should read as one quiet toolbar. */
+.toolbar button.raised {
+    color: @window_fg_color;
+    background: #0a0a07;
+    border-color: transparent;
+    box-shadow: none;
+}
+.toolbar button.raised:hover {
+    color: @accent_color;
+    background: #14140e;
+    border-color: #3a3a32;
+}
+
+entry, spinbutton, searchentry, passwordentry {
+    color: @view_fg_color;
+    background: @view_bg_color;
+    border: 1px solid @borders;
+    box-shadow: none;
+}
+textview, treeview, list, listview, gridview, columnview, .view {
+    color: @view_fg_color;
+    background: @view_bg_color;
+    border: 0;
+    box-shadow: none;
+}
+entry, spinbutton, searchentry, passwordentry { min-height: 30px; padding: 3px 7px; }
+entry:focus, spinbutton:focus, searchentry:focus, passwordentry:focus {
+    border-color: @accent_color;
+    box-shadow: inset 0 -2px @accent_color;
+}
+
+row, treeview.view row, listview row, columnview row { min-height: 30px; }
+row:hover, treeview.view row:hover, listview row:hover, columnview row:hover { background: #14140e; }
+row:selected, treeview.view:selected, listview row:selected, columnview row:selected,
+text selection, entry selection, label selection {
+    color: @accent_fg_color;
+    background: @accent_bg_color;
+}
+
+.sidebar, navigationview, placessidebar, stacksidebar {
+    color: @sidebar_fg_color;
+    background: @sidebar_bg_color;
+    border-right: 1px solid @borders;
+}
+.sidebar row:selected, placessidebar row:selected {
+    color: @accent_fg_color;
+    background: @accent_bg_color;
+}
+
+popover, popover.background, menu, .menu, context-menu {
+    padding: 4px;
+    color: @popover_fg_color;
+    background: @popover_bg_color;
+    border: 1px solid @borders;
+    box-shadow: 0 8px 24px alpha(#000000, 0.65);
+}
+menuitem, popover modelbutton { min-height: 28px; padding: 3px 10px; }
+menuitem:hover, menuitem:selected, popover modelbutton:hover {
+    color: @accent_fg_color;
+    background: @accent_bg_color;
+}
+
+notebook > header, tabbar, tabbox { background: @window_bg_color; border-color: @borders; }
+notebook > header > tabs > tab, tabbutton {
+    min-height: 30px;
+    padding: 4px 12px;
+    color: #6b6b5c;
+    background: #0a0a07;
+    border: 0;
+    border-right: 1px solid @borders;
+}
+notebook > header > tabs > tab:checked, tabbutton:checked {
+    color: @accent_color;
+    box-shadow: inset 0 -2px @accent_color;
+}
+
+switch { min-width: 38px; min-height: 20px; background: #14140e; border: 1px solid @borders; }
+switch:checked { background: @accent_bg_color; border-color: @accent_color; color: @accent_fg_color; }
+switch slider { min-width: 16px; min-height: 16px; margin: 1px; background: #6b6b5c; }
+switch:checked slider { background: @accent_fg_color; }
+
+check, radio {
+    min-width: 16px;
+    min-height: 16px;
+    color: @accent_fg_color;
+    background: #0a0a07;
+    border: 1px solid @borders;
+}
+check:checked, radio:checked { background: @accent_bg_color; border-color: @accent_color; }
+
+scale trough, progressbar trough, levelbar trough {
     min-height: 6px;
+    background: #14140e;
+    border: 0;
 }
-scrollbar slider:hover { background-color: #6b6b5c; }
+scale highlight, progressbar progress, levelbar block.filled {
+    background: @accent_bg_color;
+    border: 0;
+}
+scale slider { min-width: 14px; min-height: 14px; background: @accent_bg_color; border: 1px solid @accent_fg_color; }
+
+scrollbar { background: @window_bg_color; border: 0; }
+scrollbar.vertical { min-width: 8px; }
+scrollbar.horizontal { min-height: 8px; }
+scrollbar slider { min-width: 8px; min-height: 28px; background: #3a3a32; border: 0; }
+scrollbar slider:hover { background: #6b6b5c; }
+scrollbar slider:active { background: @accent_bg_color; }
+
+separator { min-width: 1px; min-height: 1px; background: @borders; }
+tooltip, tooltip.background { color: @window_fg_color; background: #14140e; border: 1px solid @accent_color; }
+link, link:visited, .link { color: @accent_color; }
+infobar { border: 1px solid @borders; background: #14140e; }
+calendar { color: @window_fg_color; background: @view_bg_color; border: 1px solid @borders; }
+calendar:selected { color: @accent_fg_color; background: @accent_bg_color; }

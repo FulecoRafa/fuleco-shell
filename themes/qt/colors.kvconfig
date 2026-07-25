@@ -4,7 +4,7 @@
 
 [%General]
 author=fuleco
-comment=fuleco-shell Catppuccin Mocha Qt theme
+comment=Fuleco Shell Qt palette
 x11drag=all
 alt_mnemonic=true
 left_tabs=true
@@ -16,24 +16,24 @@ vertical_spin_indicators=false
 spin_button_width=16
 
 [Colors]
-window.color=#1e1e2e
-base.color=#181825
-alt.base=#313244
-button.color=#313244
-light.color=#45475a
-mid.light.color=#45475a
-mid.color=#313244
-dark.color=#11111b
-shadow.color=#11111b
-highlight.color=#cba6f7
-highlighted.text.color=#1e1e2e
-active.text.color=#cdd6f4
-inactive.text.color=#a6adc8
-disabled.text.color=#6c7086
-text.color=#cdd6f4
-window.text.color=#cdd6f4
-button.text.color=#cdd6f4
-tooltip.base.color=#313244
-tooltip.text.color=#cdd6f4
-link.color=#89b4fa
-link.visited.color=#cba6f7
+window.color=#000000
+base.color=#0a0a07
+alt.base=#14140e
+button.color=#0a0a07
+light.color=#6b6b5c
+mid.light.color=#3a3a32
+mid.color=#3a3a32
+dark.color=#07070a
+shadow.color=#07070a
+highlight.color=#caf03a
+highlighted.text.color=#07070a
+active.text.color=#f1f1e3
+inactive.text.color=#c6c6b5
+disabled.text.color=#6b6b5c
+text.color=#f1f1e3
+window.text.color=#f1f1e3
+button.text.color=#f1f1e3
+tooltip.base.color=#14140e
+tooltip.text.color=#f1f1e3
+link.color=#caf03a
+link.visited.color=#a8c82e

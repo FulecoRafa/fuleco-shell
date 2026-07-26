@@ -2,6 +2,27 @@
 
 Personal Hyprland + Quickshell desktop environment configuration.
 
+## Interface
+
+O Marathon Shell combina uma barra compacta e interativa com um desktop de
+telemetria, fundo animado e painéis laterais integrados ao Quickshell.
+
+![Visão geral do desktop Marathon Shell](./docs/screenshots/desktop-overview.png)
+
+### Painéis laterais
+
+| Dashboard | Quick Toggles | Inbox |
+|---|---|---|
+| Perfil, mídia e telemetria do sistema. | Controles rápidos de conectividade, áudio e sessão. | Notificações organizadas por origem e prioridade. |
+| ![Dashboard](./docs/screenshots/dashboard.png) | ![Quick Toggles](./docs/screenshots/quick-toggles.png) | ![Inbox](./docs/screenshots/inbox.png) |
+
+### Time / Chrono
+
+O relógio abre um painel próprio com calendário navegável, timer, cronômetro com
+voltas e alarmes configuráveis.
+
+![Painel Time / Chrono na aba Timer](./docs/screenshots/time-chrono.png)
+
 ## Stack
 
 | Layer | Tool |

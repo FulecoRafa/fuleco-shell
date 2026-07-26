@@ -114,19 +114,19 @@ Rectangle {
             }
 
             TrayButton {
-                iconName: "bell"
-                active: NotificationService.count > 0
-                onClicked: ShellState.toggle("notifications")
-            }
-            TrayButton {
-                iconName: "ram"
-                active: SystemStatusService.memoryPercent >= 80
-                onClicked: ShellState.toggle("toggles")
+                iconName: "cpu"
+                active: ShellState.panel === "dashboard"
+                onClicked: ShellState.toggle("dashboard")
             }
             TrayButton {
                 iconName: "vpn"
-                active: SystemStatusService.connected
+                active: ShellState.panel === "toggles"
                 onClicked: ShellState.toggle("toggles")
+            }
+            TrayButton {
+                iconName: "bell"
+                active: ShellState.panel === "notifications" || NotificationService.count > 0
+                onClicked: ShellState.toggle("notifications")
             }
 
             Item { Layout.preferredWidth: 4 }
@@ -146,7 +146,7 @@ Rectangle {
                     anchors.fill: parent
                     anchors.margins: -5
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: ShellState.toggle("dashboard")
+                    onClicked: ShellState.toggle("time")
                 }
             }
 

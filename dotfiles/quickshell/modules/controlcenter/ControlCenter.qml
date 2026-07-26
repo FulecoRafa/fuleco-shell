@@ -25,19 +25,26 @@ PanelWindow {
     property bool dndEnabled: false
     property bool gameModeEnabled: false
     property string selectedOutput: "HEADSET"
+    property int calendarOffset: 0
 
     readonly property string modeTitle: mode === "dashboard" ? "DASHBOARD"
         : mode === "toggles" ? "QUICK"
         : mode === "notifications" ? "INBOX"
+        : mode === "time" ? "TIME"
         : "SESSION"
     readonly property string modeDetail: mode === "dashboard" ? "OPERATOR / LIVE DATA"
         : mode === "toggles" ? "// TOGGLES"
         : mode === "notifications" ? "// " + NotificationService.count + " NEW"
+        : mode === "time" ? "// CHRONO"
         : "// POWER CONTROL"
 
     IpcHandler {
         target: "fuleco"
         function toggle(panel: string): void { ShellState.toggle(panel) }
+        function chrono(tab: string): void {
+            TimeService.selectedTab = tab
+            ShellState.panel = "time"
+        }
         function close(): void { ShellState.close() }
     }
 
@@ -198,6 +205,87 @@ PanelWindow {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: root.selectedOutput = output.label
+        }
+    }
+
+    component ChronoButton: Rectangle {
+        id: chronoButton
+        required property string label
+        property bool active: false
+        property color activeColor: Appearance.lime
+        signal triggered()
+        Layout.fillWidth: true
+        height: 32
+        color: active ? activeColor : (chronoMouse.containsMouse ? Appearance.bg2 : Appearance.bg1)
+        border.color: active ? activeColor : Appearance.line
+        border.width: 1
+        Text {
+            anchors.centerIn: parent
+            text: chronoButton.label
+            color: chronoButton.active ? Appearance.ink : Appearance.fg2
+            font { family: Appearance.fontDisplay; pixelSize: Appearance.fontSizeSmall; weight: Font.Bold }
+            font.letterSpacing: 1
+        }
+        MouseArea {
+            id: chronoMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: chronoButton.triggered()
+        }
+    }
+
+    component TimeDial: Rectangle {
+        id: dial
+        required property string part
+        readonly property int value: TimeService.timerPart(part)
+        Layout.fillWidth: true
+        height: 76
+        color: Appearance.bg
+        border.color: Appearance.line
+        border.width: 1
+        ColumnLayout {
+            anchors.fill: parent
+            spacing: 0
+            Text {
+                Layout.alignment: Qt.AlignHCenter
+                text: TimeService.pad((dial.value - 1 + (dial.part === "hours" ? 24 : 60)) % (dial.part === "hours" ? 24 : 60), 2)
+                color: Appearance.dim2
+                font { family: Appearance.fontMono; pixelSize: 10 }
+            }
+            Rectangle {
+                Layout.fillWidth: true
+                height: 28
+                color: Qt.rgba(202/255, 240/255, 58/255, 0.12)
+                Rectangle {
+                    anchors { left: parent.left; right: parent.right; top: parent.top }
+                    height: 1
+                    color: Appearance.lime
+                }
+                Rectangle {
+                    anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+                    height: 1
+                    color: Appearance.lime
+                }
+                Text {
+                    anchors.centerIn: parent
+                    text: TimeService.pad(dial.value, 2)
+                    color: Appearance.lime
+                    font { family: Appearance.fontDisplay; pixelSize: 20; weight: Font.Black }
+                }
+            }
+            Text {
+                Layout.alignment: Qt.AlignHCenter
+                text: TimeService.pad((dial.value + 1) % (dial.part === "hours" ? 24 : 60), 2)
+                color: Appearance.dim2
+                font { family: Appearance.fontMono; pixelSize: 10 }
+            }
+        }
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.SizeVerCursor
+            onWheel: wheel => TimeService.adjustTimer(dial.part, wheel.angleDelta.y > 0 ? 1 : -1)
+            onClicked: TimeService.adjustTimer(dial.part, 1)
         }
     }
 
@@ -530,6 +618,306 @@ PanelWindow {
                         notification: modelData
                         width: ListView.view.width
                     }
+                }
+            }
+
+            // TIME / CHRONO ----------------------------------------------
+            ColumnLayout {
+                id: timePanel
+                visible: root.mode === "time"
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                spacing: 8
+
+                readonly property date displayMonth: new Date(chronoClock.date.getFullYear(), chronoClock.date.getMonth() + root.calendarOffset, 1)
+                readonly property int firstDay: displayMonth.getDay()
+                readonly property int daysInMonth: new Date(displayMonth.getFullYear(), displayMonth.getMonth() + 1, 0).getDate()
+
+                SystemClock { id: chronoClock; precision: SystemClock.Seconds }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 3
+                    Text {
+                        text: Qt.formatTime(chronoClock.date, "HH:mm")
+                        color: Appearance.lime
+                        font { family: Appearance.fontDisplay; pixelSize: 48; weight: Font.Black }
+                    }
+                    Text {
+                        Layout.alignment: Qt.AlignBottom
+                        Layout.bottomMargin: 7
+                        text: "." + Qt.formatTime(chronoClock.date, "ss")
+                        color: Appearance.fg2
+                        font { family: Appearance.fontDisplay; pixelSize: 19; weight: Font.Bold }
+                    }
+                    Item { Layout.fillWidth: true }
+                    Text {
+                        Layout.alignment: Qt.AlignTop
+                        text: "NODE.A1 · UTC" + Qt.formatDateTime(chronoClock.date, "t")
+                        color: Appearance.dim
+                        font { family: Appearance.fontMono; pixelSize: 7; weight: Font.Bold }
+                        font.letterSpacing: 1
+                    }
+                }
+                Text {
+                    text: Qt.formatDate(chronoClock.date, "dddd · MM.dd.yyyy").toUpperCase() + " · TAU CETI IV"
+                    color: Appearance.fg2
+                    font { family: Appearance.fontMono; pixelSize: 7; weight: Font.Bold }
+                    font.letterSpacing: 2
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    height: 218
+                    color: Appearance.bg
+                    border.color: Appearance.line
+                    border.width: 1
+
+                    ColumnLayout {
+                        anchors { fill: parent; margins: 8 }
+                        spacing: 3
+                        RowLayout {
+                            Layout.fillWidth: true
+                            SquareAction { symbol: "◀"; onTriggered: root.calendarOffset-- }
+                            Item { Layout.fillWidth: true }
+                            ColumnLayout {
+                                spacing: 0
+                                Text {
+                                    Layout.alignment: Qt.AlignHCenter
+                                    text: Qt.formatDate(timePanel.displayMonth, "MMMM yyyy").toUpperCase()
+                                    color: Appearance.lime
+                                    font { family: Appearance.fontDisplay; pixelSize: 13; weight: Font.Bold }
+                                }
+                                Text {
+                                    Layout.alignment: Qt.AlignHCenter
+                                    text: root.calendarOffset === 0 ? "CURRENT CYCLE" : (root.calendarOffset > 0 ? "+" + root.calendarOffset + " CYCLES" : root.calendarOffset + " CYCLES")
+                                    color: Appearance.dim
+                                    font { family: Appearance.fontMono; pixelSize: 6 }
+                                    font.letterSpacing: 1
+                                }
+                            }
+                            Item { Layout.fillWidth: true }
+                            SquareAction { symbol: "▶"; onTriggered: root.calendarOffset++ }
+                        }
+                        GridLayout {
+                            Layout.fillWidth: true
+                            columns: 7
+                            rowSpacing: 2
+                            columnSpacing: 2
+                            Repeater {
+                                model: ["S", "M", "T", "W", "T", "F", "S"]
+                                delegate: Text {
+                                    required property string modelData
+                                    Layout.fillWidth: true
+                                    horizontalAlignment: Text.AlignHCenter
+                                    text: modelData
+                                    color: modelData === "S" ? Appearance.lime : Appearance.dim
+                                    font { family: Appearance.fontMono; pixelSize: 6; weight: Font.Bold }
+                                }
+                            }
+                        }
+                        GridLayout {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            columns: 7
+                            rowSpacing: 2
+                            columnSpacing: 2
+                            Repeater {
+                                model: 42
+                                delegate: Rectangle {
+                                    id: dayCell
+                                    required property int index
+                                    readonly property int day: index - timePanel.firstDay + 1
+                                    readonly property bool validDay: day > 0 && day <= timePanel.daysInMonth
+                                    readonly property bool today: validDay
+                                        && root.calendarOffset === 0
+                                        && day === chronoClock.date.getDate()
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
+                                    color: today ? Appearance.lime : "transparent"
+                                    border.color: validDay ? Appearance.line : "transparent"
+                                    border.width: 1
+                                    Text {
+                                        anchors.centerIn: parent
+                                        text: dayCell.validDay ? TimeService.pad(dayCell.day, 2) : ""
+                                        color: dayCell.today ? Appearance.ink
+                                            : (dayCell.index % 7 === 0 || dayCell.index % 7 === 6 ? Appearance.lime2 : Appearance.fg2)
+                                        font { family: Appearance.fontMono; pixelSize: 7; weight: dayCell.today ? Font.Bold : Font.Normal }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 3
+                    ChronoButton { label: "TIMER"; active: TimeService.selectedTab === "timer"; onTriggered: TimeService.selectedTab = "timer" }
+                    ChronoButton { label: "STOPWATCH"; active: TimeService.selectedTab === "stopwatch"; onTriggered: TimeService.selectedTab = "stopwatch" }
+                    ChronoButton { label: "ALARM"; active: TimeService.selectedTab === "alarm"; onTriggered: TimeService.selectedTab = "alarm" }
+                }
+
+                ColumnLayout {
+                    visible: TimeService.selectedTab === "timer"
+                    Layout.fillWidth: true
+                    spacing: 7
+                    SectionLabel { label: "NEW TIMER · SCROLL TO SET" }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 5
+                        TimeDial { part: "hours" }
+                        TimeDial { part: "minutes" }
+                        TimeDial { part: "seconds" }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 5
+                        ChronoButton { label: "5M"; active: TimeService.timerDuration === 300; onTriggered: TimeService.setTimer(300) }
+                        ChronoButton { label: "10M"; active: TimeService.timerDuration === 600; onTriggered: TimeService.setTimer(600) }
+                        ChronoButton { label: "25M"; active: TimeService.timerDuration === 1500; onTriggered: TimeService.setTimer(1500) }
+                        ChronoButton { label: "1H"; active: TimeService.timerDuration === 3600; onTriggered: TimeService.setTimer(3600) }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 5
+                        ChronoButton {
+                            label: TimeService.timerRunning ? "PAUSE TIMER" : "START TIMER"
+                            active: true
+                            onTriggered: TimeService.toggleTimer()
+                        }
+                        ChronoButton { label: "RESET"; onTriggered: TimeService.resetTimer() }
+                    }
+                    Rectangle {
+                        Layout.fillWidth: true
+                        height: 62
+                        color: Appearance.bg
+                        border.color: TimeService.timerRunning ? Appearance.lime : Appearance.line
+                        border.width: 1
+                        RowLayout {
+                            anchors { fill: parent; margins: 9 }
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 3
+                                Text {
+                                    text: TimeService.timerRunning ? "// TIMER RUNNING" : "// TIMER ARMED"
+                                    color: Appearance.dim
+                                    font { family: Appearance.fontMono; pixelSize: 7; weight: Font.Bold }
+                                    font.letterSpacing: 2
+                                }
+                                Rectangle {
+                                    Layout.fillWidth: true
+                                    height: 3
+                                    color: Appearance.bg2
+                                    Rectangle {
+                                        height: parent.height
+                                        width: parent.width * (TimeService.timerDuration > 0 ? TimeService.timerRemaining / TimeService.timerDuration : 0)
+                                        color: Appearance.lime
+                                    }
+                                }
+                            }
+                            Text {
+                                text: TimeService.formatSeconds(TimeService.timerRemaining)
+                                color: Appearance.lime
+                                font { family: Appearance.fontDisplay; pixelSize: 24; weight: Font.Black }
+                            }
+                        }
+                    }
+                    Item { Layout.fillHeight: true }
+                }
+
+                ColumnLayout {
+                    visible: TimeService.selectedTab === "stopwatch"
+                    Layout.fillWidth: true
+                    spacing: 7
+                    SectionLabel { label: TimeService.stopwatchRunning ? "STOPWATCH · RUNNING" : "STOPWATCH · READY" }
+                    Rectangle {
+                        Layout.fillWidth: true
+                        height: 74
+                        color: Appearance.bg
+                        border.color: Appearance.line
+                        border.width: 1
+                        Text {
+                            anchors { left: parent.left; verticalCenter: parent.verticalCenter; leftMargin: 12 }
+                            text: TimeService.formatStopwatch(TimeService.stopwatchMs)
+                            color: Appearance.lime
+                            font { family: Appearance.fontDisplay; pixelSize: 34; weight: Font.Black }
+                        }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 5
+                        ChronoButton { label: "LAP"; active: true; onTriggered: TimeService.addLap() }
+                        ChronoButton { label: TimeService.stopwatchRunning ? "PAUSE" : "START"; onTriggered: TimeService.toggleStopwatch() }
+                        ChronoButton { label: "RESET"; activeColor: Appearance.red; active: true; onTriggered: TimeService.resetStopwatch() }
+                    }
+                    SectionLabel { label: "LAPS · " + TimeService.laps.length }
+                    Repeater {
+                        model: TimeService.laps
+                        delegate: RowLayout {
+                            required property int index
+                            required property var modelData
+                            Layout.fillWidth: true
+                            Text { text: TimeService.pad(TimeService.laps.length - index, 2); color: Appearance.dim; font { family: Appearance.fontMono; pixelSize: 7 } }
+                            Text { text: TimeService.formatStopwatch(modelData); color: Appearance.fg; font { family: Appearance.fontDisplay; pixelSize: 11; weight: Font.Bold } }
+                            Rectangle { Layout.fillWidth: true; height: 1; color: Appearance.line }
+                        }
+                    }
+                    Item { Layout.fillHeight: true }
+                }
+
+                ColumnLayout {
+                    visible: TimeService.selectedTab === "alarm"
+                    Layout.fillWidth: true
+                    spacing: 7
+                    SectionLabel { label: "ALARMS · " + TimeService.alarms.count + " CONFIGURED" }
+                    Repeater {
+                        model: TimeService.alarms
+                        delegate: Rectangle {
+                            id: alarmRow
+                            required property int index
+                            required property int hour
+                            required property int minute
+                            required property string label
+                            required property string repeat
+                            required property bool enabled
+                            Layout.fillWidth: true
+                            height: 58
+                            color: Appearance.bg
+                            border.color: enabled ? Appearance.lime2 : Appearance.line
+                            border.width: 1
+                            RowLayout {
+                                anchors { fill: parent; margins: 9 }
+                                Text {
+                                    text: TimeService.pad(alarmRow.hour, 2) + ":" + TimeService.pad(alarmRow.minute, 2)
+                                    color: alarmRow.enabled ? Appearance.lime : Appearance.dim
+                                    font { family: Appearance.fontDisplay; pixelSize: 23; weight: Font.Black }
+                                }
+                                ColumnLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 0
+                                    Text { text: alarmRow.label; color: alarmRow.enabled ? Appearance.fg : Appearance.dim; font { family: Appearance.fontDisplay; pixelSize: 12; weight: Font.Bold } }
+                                    Text { text: alarmRow.repeat; color: Appearance.dim; font { family: Appearance.fontMono; pixelSize: 7 } }
+                                }
+                                Rectangle {
+                                    width: 31
+                                    height: 15
+                                    color: alarmRow.enabled ? Appearance.lime : Appearance.bg2
+                                    border.color: alarmRow.enabled ? Appearance.lime : Appearance.lineStrong
+                                    border.width: 1
+                                    Rectangle {
+                                        width: 9; height: 9
+                                        y: 3
+                                        x: alarmRow.enabled ? parent.width - width - 3 : 3
+                                        color: alarmRow.enabled ? Appearance.ink : Appearance.dim
+                                    }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: TimeService.toggleAlarm(alarmRow.index) }
+                                }
+                            }
+                        }
+                    }
+                    ChronoButton { label: "+ NEW ALARM"; onTriggered: TimeService.addAlarm() }
+                    Item { Layout.fillHeight: true }
                 }
             }
 

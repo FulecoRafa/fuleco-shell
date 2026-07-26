@@ -32,7 +32,7 @@ float fbm(vec2 p) {
     float value = 0.0;
     float amplitude = 0.52;
     mat2 rotation = mat2(0.80, 0.60, -0.60, 0.80);
-    for (int octave = 0; octave < 5; ++octave) {
+    for (int octave = 0; octave < 3; ++octave) {
         value += amplitude * valueNoise(p);
         p = rotation * p * 2.03 + 17.17;
         amplitude *= 0.48;

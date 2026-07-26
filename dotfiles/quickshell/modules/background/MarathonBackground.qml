@@ -16,17 +16,18 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Background
 
     ShaderEffect {
+        id: surface
         anchors.fill: parent
         property real time: 0
         property real viewportWidth: width
         property real viewportHeight: height
         fragmentShader: Qt.resolvedUrl("../../shaders/marathon-noise.frag.qsb")
 
-        NumberAnimation on time {
-            from: 0
-            to: 1000
-            duration: 1000000
-            loops: Animation.Infinite
+        Timer {
+            interval: 125
+            running: true
+            repeat: true
+            onTriggered: surface.time += 0.125
         }
     }
 

@@ -1,16 +1,14 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Hyprland
-import "../../"
 
 RowLayout {
     spacing: 4
 
     Repeater {
-        model: Hyprland.workspaces
+        model: 5
         delegate: WorkspaceButton {
-            required property var modelData
-            workspace: modelData
+            required property int index
+            workspaceId: index + 1
         }
     }
 }

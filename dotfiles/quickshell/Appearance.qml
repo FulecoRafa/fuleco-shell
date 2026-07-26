@@ -15,6 +15,8 @@ QtObject {
     readonly property color lime:        "#caf03a"   // --lime
     readonly property color lime2:       "#a8c82e"   // --lime-2 (approx oklch(0.86 0.22 122))
     readonly property color red:         "#c04545"   // --red  (approx oklch(0.66 0.22 22))
+    readonly property color violet:      "#5516a8"
+    readonly property color violetDeep:  "#21064f"
     readonly property color line:        Qt.rgba(241/255, 241/255, 227/255, 0.16)   // --line
     readonly property color lineStrong:  Qt.rgba(241/255, 241/255, 227/255, 0.55)  // --line-strong
 
@@ -28,7 +30,7 @@ QtObject {
     readonly property color accent2:  lime2
 
     // ── Layout ───────────────────────────────────────────────────────────
-    readonly property int barHeight:  44    // matches m-bar height
+    readonly property int barHeight:  48    // compact technical strip from the reference
     readonly property int radius:      0    // design is sharp — no rounding
     readonly property int spacing:     8
     readonly property int paddingH:   14

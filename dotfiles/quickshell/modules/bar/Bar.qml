@@ -1,5 +1,4 @@
-// Marathon Shell bar — exact design spec:
-// [logo] [workspaces] | [//FOCUSED · window title] | [tray] [clock] [status] [power]
+// Marathon Shell top strip — rigid geometry, live controls, no ornamental dead zones.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -16,96 +15,95 @@ Rectangle {
     color: Appearance.bg
     height: Appearance.barHeight
 
+    Rectangle {
+        anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
+        height: 1
+        color: Appearance.line
+    }
+    Rectangle {
+        anchors { left: parent.left; right: parent.right; top: parent.top }
+        height: 1
+        color: Appearance.dim2
+        opacity: 0.45
+    }
+
     RowLayout {
         anchors.fill: parent
         spacing: 0
 
-        // ── LEFT: logo + workspaces ──────────────────────────────────────
-        RowLayout {
-            spacing: 8
-            Layout.leftMargin: 10
+        Rectangle {
+            id: launcherButton
+            Layout.preferredWidth: Appearance.barHeight
+            Layout.fillHeight: true
+            color: launcherMouse.containsMouse ? Appearance.fg : Appearance.lime
 
-            // Logo mark button (square lime block — opens launcher)
-            Rectangle {
-                width:  20; height: 20
-                color:  Appearance.lime
-                Layout.alignment: Qt.AlignVCenter
+            Item {
+                anchors.centerIn: parent
+                width: 20
+                height: 20
 
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: Quickshell.execDetached(["fuzzel"])
-                }
+                Rectangle { anchors.fill: parent; color: "transparent"; border.color: Appearance.ink; border.width: 2 }
+                Rectangle { x: 5; y: 5; width: 10; height: 10; color: "transparent"; border.color: Appearance.ink; border.width: 1 }
+                Rectangle { x: 8; y: 3; width: 4; height: 14; color: Appearance.ink }
+                Rectangle { x: 3; y: 8; width: 14; height: 4; color: Appearance.ink }
+                Rectangle { x: 8; y: 8; width: 4; height: 4; color: launcherButton.color }
             }
 
-            WorkspaceRow { Layout.alignment: Qt.AlignVCenter }
+            MouseArea {
+                id: launcherMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Quickshell.execDetached(["fuzzel"])
+            }
         }
 
-        // ── DIVIDER ──────────────────────────────────────────────────────
+        Item { Layout.preferredWidth: 12 }
+        WorkspaceRow { Layout.alignment: Qt.AlignVCenter }
+        Item { Layout.preferredWidth: 12 }
         BarDivider {}
 
-        // ── CENTER: focused tag + window title ───────────────────────────
         RowLayout {
             Layout.fillWidth: true
-            Layout.leftMargin: 14
+            Layout.leftMargin: 16
             Layout.rightMargin: 14
             spacing: 10
 
-            // //FOCUSED tag
-            Rectangle {
-                color:   "transparent"
-                border.color: Appearance.lime
-                border.width: 1
-                height:  18
-                width:   focusedLabel.implicitWidth + 12
+            Text {
+                text: "//FOCUSED"
+                color: Appearance.lime
+                font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS; weight: Font.Bold }
+                font.letterSpacing: 1
                 Layout.alignment: Qt.AlignVCenter
-
-                Text {
-                    id: focusedLabel
-                    anchors.centerIn: parent
-                    text:  "//FOCUSED"
-                    color: Appearance.lime
-                    font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS; weight: Font.Medium }
-                    font.letterSpacing: 1
-                }
             }
 
-            // Check icon + window title
-            RowLayout {
-                spacing: 6
+            PixIcon {
+                iconName: "check"
+                color: Appearance.lime
+                size: 11
                 Layout.alignment: Qt.AlignVCenter
+            }
 
-                PixIcon {
-                    iconName: "check"
-                    color:    Appearance.lime
-                    size:     12
-                    Layout.alignment: Qt.AlignVCenter
-                }
-
-                Text {
-                    text:  Hyprland.activeToplevel?.title?.toUpperCase() ?? "─"
-                    color: Appearance.fg
-                    font { family: Appearance.fontDisplay; pixelSize: Appearance.fontSizeMid; weight: Font.Medium }
-                    font.letterSpacing: 1
-                    elide: Text.ElideRight
-                    Layout.fillWidth: true
-                }
+            Text {
+                text: Hyprland.activeToplevel?.title?.toUpperCase() ?? "MARATHON SHELL"
+                color: Appearance.fg2
+                font { family: Appearance.fontMono; pixelSize: Appearance.fontSizeXS; weight: Font.Medium }
+                font.letterSpacing: 1
+                elide: Text.ElideRight
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignVCenter
             }
         }
 
-        // ── DIVIDER ──────────────────────────────────────────────────────
         BarDivider {}
 
-        // ── RIGHT: tray + clock + status + power ─────────────────────────
         RowLayout {
-            spacing: 10
-            Layout.rightMargin: 0
+            spacing: 6
+            Layout.leftMargin: 12
+            Layout.rightMargin: 8
 
-            // Tray icons
             RowLayout {
                 spacing: 4
-                Layout.alignment: Qt.AlignVCenter
-
                 Repeater {
                     model: SystemTray.items
                     delegate: TrayIcon {
@@ -113,25 +111,28 @@ Rectangle {
                         trayEntry: modelData
                     }
                 }
-
-                TrayButton {
-                    iconName: "bell"
-                    active: NotificationService.count > 0
-                    onClicked: ShellState.toggle("notifications")
-                }
-                TrayButton {
-                    iconName: "ram"
-                    active: SystemStatusService.memoryPercent >= 80
-                    onClicked: ShellState.toggle("toggles")
-                }
-                TrayButton {
-                    iconName: "vpn"
-                    active: SystemStatusService.connected
-                    onClicked: ShellState.toggle("toggles")
-                }
             }
 
-            // Clock (clickable — opens dashboard)
+            TrayButton {
+                iconName: "bell"
+                active: NotificationService.count > 0
+                onClicked: ShellState.toggle("notifications")
+            }
+            TrayButton {
+                iconName: "ram"
+                active: SystemStatusService.memoryPercent >= 80
+                onClicked: ShellState.toggle("toggles")
+            }
+            TrayButton {
+                iconName: "vpn"
+                active: SystemStatusService.connected
+                onClicked: ShellState.toggle("toggles")
+            }
+
+            Item { Layout.preferredWidth: 4 }
+            BarDivider {}
+            Item { Layout.preferredWidth: 8 }
+
             Item {
                 implicitWidth: clockWidget.implicitWidth
                 implicitHeight: clockWidget.implicitHeight
@@ -141,33 +142,38 @@ Rectangle {
                     id: clockWidget
                     anchors.fill: parent
                 }
-                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.toggle("dashboard") }
-            }
-
-            // Status icons (clickable — opens quick toggles)
-            Item {
-                implicitWidth: statusRow.implicitWidth
-                implicitHeight: statusRow.implicitHeight
-                Layout.alignment: Qt.AlignVCenter
-
-                StatusRow { id: statusRow; anchors.fill: parent }
-            }
-
-            // Power button
-            Rectangle {
-                id: powerBtn
-                width:  Appearance.barHeight; height: Appearance.barHeight
-                color:  powerHover.containsMouse ? Appearance.bg1 : Appearance.bg
-                Layout.alignment: Qt.AlignVCenter
-
-                PixIcon {
-                    anchors.centerIn: parent
-                    iconName: "power"
-                    size:     14
-                    color:    powerHover.containsMouse ? Appearance.lime : Appearance.dim
+                MouseArea {
+                    anchors.fill: parent
+                    anchors.margins: -5
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: ShellState.toggle("dashboard")
                 }
+            }
 
-                MouseArea { id: powerHover; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ShellState.toggle("session") }
+            Item { Layout.preferredWidth: 4 }
+            StatusRow { Layout.alignment: Qt.AlignVCenter }
+        }
+
+        BarDivider {}
+
+        Rectangle {
+            id: powerButton
+            Layout.preferredWidth: Appearance.barHeight
+            Layout.fillHeight: true
+            color: powerMouse.containsMouse ? Appearance.bg2 : Appearance.bg
+
+            PixIcon {
+                anchors.centerIn: parent
+                iconName: "power"
+                size: 14
+                color: powerMouse.containsMouse ? Appearance.red : Appearance.dim
+            }
+            MouseArea {
+                id: powerMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: ShellState.toggle("session")
             }
         }
     }

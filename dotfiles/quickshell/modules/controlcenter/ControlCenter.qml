@@ -26,6 +26,11 @@ PanelWindow {
     property bool gameModeEnabled: false
     property string selectedOutput: "HEADSET"
     property int calendarOffset: 0
+    property int sessionSelection: 1
+
+    onModeChanged: {
+        if (mode === "session") sessionSelection = 1
+    }
 
     readonly property string modeTitle: mode === "dashboard" ? "DASHBOARD"
         : mode === "toggles" ? "QUICK"
@@ -36,7 +41,28 @@ PanelWindow {
         : mode === "toggles" ? "// TOGGLES"
         : mode === "notifications" ? "// " + NotificationService.count + " NEW"
         : mode === "time" ? "// CHRONO"
-        : "// POWER CONTROL"
+        : "// END THE RUN"
+
+    function executeSession(index) {
+        ShellState.close()
+        if (index === 0) Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.exit()"])
+        else if (index === 1) Quickshell.execDetached(["hyprlock"])
+        else if (index === 2) Quickshell.execDetached(["systemctl", "hibernate"])
+        else if (index === 3) Quickshell.execDetached(["systemctl", "reboot"])
+        else if (index === 4) Quickshell.execDetached(["systemctl", "poweroff"])
+    }
+
+    function selectSession(index) {
+        sessionSelection = Math.max(0, Math.min(4, index))
+    }
+
+    function activateSession(index) {
+        if (sessionSelection !== index) {
+            selectSession(index)
+            return
+        }
+        executeSession(index)
+    }
 
     IpcHandler {
         target: "fuleco"
@@ -44,6 +70,10 @@ PanelWindow {
         function chrono(tab: string): void {
             TimeService.selectedTab = tab
             ShellState.panel = "time"
+        }
+        function session(index: int): void {
+            root.selectSession(index)
+            ShellState.panel = "session"
         }
         function close(): void { ShellState.close() }
     }
@@ -289,6 +319,67 @@ PanelWindow {
         }
     }
 
+    component SessionAction: Rectangle {
+        id: sessionAction
+        required property int actionIndex
+        required property string number
+        required property string code
+        required property string label
+        required property string iconName
+        property bool destructive: false
+        readonly property bool selected: root.sessionSelection === actionIndex
+        signal triggered()
+
+        Layout.fillWidth: true
+        Layout.preferredWidth: 160
+        height: 144
+        color: selected ? (destructive ? Appearance.red : Appearance.lime) : Appearance.bg1
+        border.color: selected ? color : (sessionMouse.containsMouse ? Appearance.lineStrong : Appearance.line)
+        border.width: 1
+
+        ColumnLayout {
+            anchors { fill: parent; margins: 10 }
+            spacing: 4
+            RowLayout {
+                Layout.fillWidth: true
+                Text {
+                    text: sessionAction.number
+                    color: sessionAction.selected ? Appearance.ink : Appearance.dim
+                    font { family: Appearance.fontMono; pixelSize: 7 }
+                }
+                Item { Layout.fillWidth: true }
+                Text {
+                    text: sessionAction.code
+                    color: sessionAction.selected ? Appearance.ink : Appearance.dim
+                    font { family: Appearance.fontMono; pixelSize: 6; weight: Font.Bold }
+                    font.letterSpacing: 1
+                }
+            }
+            Item { Layout.fillHeight: true }
+            PixIcon {
+                Layout.alignment: Qt.AlignHCenter
+                iconName: sessionAction.iconName
+                size: 27
+                color: sessionAction.selected ? Appearance.ink : (sessionAction.destructive ? Appearance.red : Appearance.fg)
+            }
+            Item { Layout.fillHeight: true }
+            Text {
+                Layout.alignment: Qt.AlignHCenter
+                text: sessionAction.label
+                color: sessionAction.selected ? Appearance.ink : (sessionAction.destructive ? Appearance.red : Appearance.fg)
+                font { family: Appearance.fontDisplay; pixelSize: 11; weight: Font.Bold }
+            }
+        }
+
+        MouseArea {
+            id: sessionMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: sessionAction.triggered()
+        }
+    }
+
     Rectangle {
         anchors.fill: parent
         color: Qt.rgba(0, 0, 0, 0.58)
@@ -297,11 +388,24 @@ PanelWindow {
 
     Rectangle {
         id: panel
-        anchors { top: parent.top; right: parent.right; bottom: parent.bottom; topMargin: Appearance.barHeight }
-        width: Math.min(460, parent.width)
+        focus: root.mode === "session"
+        width: root.mode === "session" ? Math.min(920, parent.width - 64) : Math.min(460, parent.width)
+        height: root.mode === "session" ? 286 : parent.height - Appearance.barHeight
+        x: root.mode === "session" ? Math.round((parent.width - width) / 2) : parent.width - width
+        y: root.mode === "session" ? Math.round((parent.height - height) / 2) : Appearance.barHeight
         color: Appearance.bg
         border.color: Appearance.lime2
         border.width: 1
+
+        Keys.onPressed: event => {
+            if (root.mode !== "session") return
+            if (event.key === Qt.Key_Left) root.selectSession(root.sessionSelection - 1)
+            else if (event.key === Qt.Key_Right) root.selectSession(root.sessionSelection + 1)
+            else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) root.executeSession(root.sessionSelection)
+            else if (event.key === Qt.Key_Escape) ShellState.close()
+            else return
+            event.accepted = true
+        }
 
         MouseArea { anchors.fill: parent }
         PlusMarkers {}
@@ -311,6 +415,7 @@ PanelWindow {
             spacing: 10
 
             RowLayout {
+                visible: root.mode !== "session"
                 Layout.fillWidth: true
                 spacing: 8
                 Text {
@@ -342,6 +447,22 @@ PanelWindow {
                     }
                     MouseArea { id: clearMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: NotificationService.dismissAll() }
                 }
+                Rectangle {
+                    visible: root.mode === "session"
+                    width: destructiveText.implicitWidth + 16
+                    height: 24
+                    color: "transparent"
+                    border.color: Appearance.red
+                    border.width: 1
+                    Text {
+                        id: destructiveText
+                        anchors.centerIn: parent
+                        text: "DESTRUCTIVE"
+                        color: Appearance.red
+                        font { family: Appearance.fontMono; pixelSize: 7; weight: Font.Bold }
+                        font.letterSpacing: 2
+                    }
+                }
                 Text {
                     text: "×"
                     color: closeMouse.containsMouse ? Appearance.lime : Appearance.dim
@@ -350,7 +471,7 @@ PanelWindow {
                 }
             }
 
-            Rectangle { Layout.fillWidth: true; height: 1; color: Appearance.line }
+            Rectangle { visible: root.mode !== "session"; Layout.fillWidth: true; height: 1; color: Appearance.line }
 
             // DASHBOARD ---------------------------------------------------
             ColumnLayout {
@@ -926,12 +1047,64 @@ PanelWindow {
                 visible: root.mode === "session"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                spacing: 8
-                ControlButton { label: "LOCK SESSION"; detail: "HYPRLOCK"; iconName: "lock"; onTriggered: { ShellState.close(); Quickshell.execDetached(["hyprlock"]) } }
-                ControlButton { label: "LOG OUT"; detail: "END HYPRLAND SESSION"; iconName: "x"; onTriggered: { ShellState.close(); Quickshell.execDetached(["hyprctl", "dispatch", "hl.dsp.exit()"]) } }
-                ControlButton { label: "REBOOT"; detail: "RESTART SYSTEM"; iconName: "power"; onTriggered: Quickshell.execDetached(["systemctl", "reboot"]) }
-                ControlButton { label: "POWER OFF"; detail: "SHUT DOWN SYSTEM"; iconName: "power"; active: true; onTriggered: Quickshell.execDetached(["systemctl", "poweroff"]) }
-                Item { Layout.fillHeight: true }
+                spacing: 10
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 8
+                    Text {
+                        text: "SESSION"
+                        color: Appearance.lime
+                        font { family: Appearance.fontDisplay; pixelSize: 21; weight: Font.Black }
+                    }
+                    Text {
+                        text: "// END THE RUN"
+                        color: Appearance.dim
+                        font { family: Appearance.fontMono; pixelSize: 8; weight: Font.Bold }
+                        font.letterSpacing: 2
+                    }
+                    Item { Layout.fillWidth: true }
+                    Rectangle {
+                        width: sessionDestructiveText.implicitWidth + 16
+                        height: 24
+                        color: "transparent"
+                        border.color: Appearance.red
+                        border.width: 1
+                        Text {
+                            id: sessionDestructiveText
+                            anchors.centerIn: parent
+                            text: "DESTRUCTIVE"
+                            color: Appearance.red
+                            font { family: Appearance.fontMono; pixelSize: 7; weight: Font.Bold }
+                            font.letterSpacing: 2
+                        }
+                    }
+                }
+                Rectangle { Layout.fillWidth: true; height: 1; color: Appearance.line }
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 8
+                    SessionAction { actionIndex: 0; number: "01"; code: "USR-OUT"; label: "LOGOUT"; iconName: "logout"; onTriggered: root.activateSession(actionIndex) }
+                    SessionAction { actionIndex: 1; number: "02"; code: "SEC-LOCK"; label: "LOCK"; iconName: "lock"; onTriggered: root.activateSession(actionIndex) }
+                    SessionAction { actionIndex: 2; number: "03"; code: "PWR-LOW"; label: "HIBERNATE"; iconName: "hibernate"; onTriggered: root.activateSession(actionIndex) }
+                    SessionAction { actionIndex: 3; number: "04"; code: "RESTART"; label: "REBOOT"; iconName: "reboot"; onTriggered: root.activateSession(actionIndex) }
+                    SessionAction { actionIndex: 4; number: "05"; code: "PWR-OFF"; label: "SHUTDOWN"; iconName: "shutdown"; destructive: true; onTriggered: root.activateSession(actionIndex) }
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Text {
+                        text: "← → SELECT · CLICK AGAIN CONFIRM · ESC ABORT"
+                        color: Appearance.dim
+                        font { family: Appearance.fontMono; pixelSize: 7 }
+                        font.letterSpacing: 1
+                    }
+                    Item { Layout.fillWidth: true }
+                    Text {
+                        text: "SESSION 089 28 · " + Qt.formatTime(new Date(), "HH:mm")
+                        color: Appearance.dim
+                        font { family: Appearance.fontMono; pixelSize: 7 }
+                        font.letterSpacing: 1
+                    }
+                }
             }
         }
     }

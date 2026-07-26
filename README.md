@@ -23,6 +23,16 @@ voltas e alarmes configuráveis.
 
 ![Painel Time / Chrono na aba Timer](./docs/screenshots/time-chrono.png)
 
+### Session Menu
+
+O menu de força centraliza as ações de encerramento da sessão. A seleção padrão
+é o bloqueio; ações são executadas somente após confirmação, e o desligamento
+recebe destaque destrutivo em vermelho.
+
+| Lock selecionado | Shutdown selecionado |
+|---|---|
+| ![Menu de sessão com Lock selecionado](./docs/screenshots/session-menu.png) | ![Menu de sessão com Shutdown selecionado](./docs/screenshots/session-menu-shutdown-preview.png) |
+
 ## Stack
 
 | Layer | Tool |
